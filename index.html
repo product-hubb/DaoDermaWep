@@ -4,7 +4,6 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dão Derma | Natural Cosmetics</title>
-    <!-- Google Fonts for professional typography -->
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
     <style>
         /* ==================== CSS RESET & VARIABLES ==================== */
@@ -40,6 +39,10 @@
         ul { list-style: none; }
         button { font-family: inherit; cursor: pointer; }
 
+        /* ==================== PAGE SWITCHING ==================== */
+        .page { display: none; }
+        .page.active { display: block; }
+
         /* ==================== HEADER ==================== */
         header {
             background: rgba(255, 255, 255, 0.95);
@@ -62,7 +65,6 @@
             flex-wrap: wrap;
         }
 
-        /* LOGO IMAGE STYLE */
         .logo-box img {
             height: 68px;
             width: auto;
@@ -79,6 +81,7 @@
             color: var(--text-main);
             transition: var(--transition);
             position: relative;
+            cursor: pointer;
         }
 
         nav a::after {
@@ -143,33 +146,143 @@
             border-radius: 20px;
         }
 
-        /* ==================== VIEW 1: HERO & HOME ==================== */
-        .hero {
-            max-width: 1250px;
-            margin: 40px auto;
-            padding: 0 25px;
-            display: grid;
-            grid-template-columns: 1.1fr 0.9fr;
+        /* ==================== NEW HERO SLIDESHOW ==================== */
+        .hero-slider {
+            position: relative;
+            width: 100%;
+            height: 78vh;
+            min-height: 520px;
+            max-height: 820px;
+            overflow: hidden;
+            background: #2b0708;
+        }
+
+        .hero-slider .slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1.2s ease, transform 6s ease;
+        }
+
+        .hero-slider .slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* طبقة شفافة خفيفة فوق الصور ليظهر الكلام */
+        .hero-slider::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                to bottom,
+                rgba(43, 7, 8, 0.35),
+                rgba(43, 7, 8, 0.45)
+            );
+            z-index: 2;
+        }
+
+        .hero-content {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
+            display: flex;
+            flex-direction: column;
             align-items: center;
-            gap: 50px;
-            scroll-margin-top: 100px;
+            justify-content: center;
+            text-align: center;
+            padding: 0 25px;
+            color: #fff;
         }
 
-        .hero-text h1 {
-            font-size: 3.3rem;
-            line-height: 1.2;
+        .hero-content .eyebrow {
+            display: inline-block;
+            background: rgba(255,255,255,0.18);
+            backdrop-filter: blur(6px);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-bottom: 22px;
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 18px;
+            text-shadow: 0 6px 30px rgba(0,0,0,0.45);
+            max-width: 900px;
+        }
+
+        .hero-content p {
+            font-size: 1.15rem;
+            max-width: 650px;
+            margin-bottom: 32px;
+            color: rgba(255,255,255,0.92);
+            text-shadow: 0 3px 18px rgba(0,0,0,0.5);
+        }
+
+        .hero-content .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .hero-content .btn-primary {
+            background: #fff;
             color: var(--brand-red);
-            margin-bottom: 20px;
         }
 
-        .hero-text p {
-            color: var(--text-muted);
-            font-size: 1.05rem;
-            margin-bottom: 30px;
+        .hero-content .btn-primary:hover {
+            background: var(--brand-soft);
+            color: var(--brand-red);
         }
 
-        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .hero-content .btn-outline {
+            color: #fff;
+            border-color: #fff;
+        }
 
+        .hero-content .btn-outline:hover {
+            background: #fff;
+            color: var(--brand-red);
+        }
+
+        /* نقاط السلايدر */
+        .slider-dots {
+            position: absolute;
+            bottom: 26px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 4;
+            display: flex;
+            gap: 10px;
+        }
+
+        .slider-dots button {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255,255,255,0.45);
+            transition: var(--transition);
+        }
+
+        .slider-dots button.active {
+            background: #fff;
+            width: 30px;
+            border-radius: 10px;
+        }
+
+        /* ==================== GENERAL BUTTONS ==================== */
         .btn-primary {
             background: var(--brand-red);
             color: white;
@@ -201,17 +314,7 @@
 
         .btn-outline:hover { background: var(--brand-red); color: white; }
 
-        .hero-image-box { position: relative; }
-
-        .hero-image-box img {
-            width: 100%;
-            border-radius: 24px;
-            box-shadow: var(--shadow);
-            border: 4px solid #ffffff;
-            background: #ffffff;
-        }
-
-        /* Brand features strip */
+        /* ==================== FEATURES STRIP ==================== */
         .features-strip {
             max-width: 1250px;
             margin: 60px auto;
@@ -320,7 +423,7 @@
             margin-top: 14px;
         }
 
-        /* ==================== VIEW 2: SHOP & PRODUCTS ==================== */
+        /* ==================== SHOP / PRODUCTS PAGE ==================== */
         .section-wrapper {
             max-width: 1250px;
             margin: 60px auto;
@@ -372,7 +475,6 @@
             box-shadow: 0 16px 35px rgba(123, 17, 19, 0.12);
         }
 
-        /* ★ خلفية بيضاء كاملة لصورة المنتج */
         .product-img-wrap {
             position: relative;
             height: 220px;
@@ -471,7 +573,7 @@
 
         .btn-delete:hover { background: var(--danger); color: white; }
 
-        /* ==================== VIEW 3: PRODUCT DETAIL MODAL ==================== */
+        /* ==================== PRODUCT DETAIL MODAL ==================== */
         .modal-overlay {
             position: fixed;
             inset: 0;
@@ -504,7 +606,6 @@
             to { transform: scale(1); opacity: 1; }
         }
 
-        /* ★ خلفية بيضاء كاملة لصورة المودال */
         .modal-img {
             background: #ffffff;
             display: flex;
@@ -578,7 +679,7 @@
             z-index: 10;
         }
 
-        /* ==================== VIEW 4: CART DRAWER / CHECKOUT ==================== */
+        /* ==================== CART DRAWER ==================== */
         .cart-drawer {
             position: fixed;
             top: 0;
@@ -623,7 +724,6 @@
             padding-bottom: 12px;
         }
 
-        /* ★ خلفية بيضاء لصورة المنتج بالسلة */
         .cart-item img {
             width: 60px;
             height: 60px;
@@ -663,7 +763,7 @@
             color: var(--brand-red);
         }
 
-        /* ==================== VIEW 5: ADMIN PANEL & LOGIN ==================== */
+        /* ==================== ADMIN PANEL & LOGIN ==================== */
         .admin-section {
             display: none;
             max-width: 1250px;
@@ -702,7 +802,6 @@
             padding: 11px;
         }
 
-        /* Login modal */
         .login-modal-box {
             background: #ffffff;
             padding: 35px 30px;
@@ -889,8 +988,9 @@
 
         /* ==================== MEDIA QUERIES ==================== */
         @media (max-width: 900px) {
-            .hero { grid-template-columns: 1fr; text-align: center; }
-            .hero-buttons { justify-content: center; }
+            .hero-content h1 { font-size: 2.6rem; }
+            .hero-content p { font-size: 1rem; }
+            .hero-slider { height: 65vh; min-height: 460px; }
             .tracker-section { grid-template-columns: 1fr; }
             .tracker-section .tracker-image-box { order: -1; }
             .about-grid { grid-template-columns: 1fr; padding: 32px; }
@@ -901,7 +1001,8 @@
         @media (max-width: 650px) {
             .nav-container { flex-direction: column; }
             nav ul { flex-wrap: wrap; justify-content: center; gap: 15px; }
-            .hero-text h1 { font-size: 2.2rem; }
+            .hero-content h1 { font-size: 2rem; }
+            .hero-slider { height: 60vh; min-height: 420px; }
             .tracker-text h2 { font-size: 1.8rem; }
             .scroll-top-btn { bottom: 16px; right: 14px; width: 46px; height: 46px; }
             .scroll-top-btn svg { width: 20px; height: 20px; }
@@ -913,18 +1014,17 @@
     <!-- ==================== HEADER ==================== -->
     <header>
         <div class="nav-container">
-            <!-- LOGO IMAGE -->
             <div class="logo-box">
                 <img src="Photos/Logo.jpeg" alt="Dao Derma Logo" onerror="this.src='https://via.placeholder.com/220x68/ffffff/7b1113?text=D%C3%A3o+Derma'">
             </div>
 
             <nav>
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#features">Why Us</a></li>
-                    <li><a href="#tracker">Free Tracker</a></li>
-                    <li><a href="#shop">Shop</a></li>
-                    <li><a href="#about">About</a></li>
+                    <li><a onclick="showPage('home')" id="navHome">Home</a></li>
+                    <li><a onclick="showPage('products')" id="navProducts">Products</a></li>
+                    <li><a href="#features" onclick="showPage('home')">Why Us</a></li>
+                    <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
+                    <li><a href="#about" onclick="showPage('home')">About</a></li>
                 </ul>
             </nav>
 
@@ -938,174 +1038,186 @@
         </div>
     </header>
 
-    <!-- ==================== VIEW 1: HERO / HOME ==================== -->
-    <section class="hero" id="home">
-        <div class="hero-text">
-            <h1>Natural Radiance for Every Skin</h1>
-            <p>Dão Derma combines pure botanical extracts with modern dermatological science to give your skin the care it truly deserves.</p>
-            <div class="hero-buttons">
-                <a href="#shop" class="btn-primary">Explore Products</a>
-                <a href="#about" class="btn-outline">Our Story</a>
-            </div>
-        </div>
-        <div class="hero-image-box">
-            <!-- Hero skincare lifestyle image -->
-            <img src="Photos/HeroImage.jpeg" alt="Natural Skincare">
-        </div>
-    </section>
+    <!-- ==================== PAGE: HOME ==================== -->
+    <div class="page active" id="page-home">
 
-    <!-- ==================== WHY US / FEATURES ==================== -->
-    <section class="features-strip" id="features">
-        <div class="feature-card">
-            <div class="feature-icon">🌿</div>
-            <h3>100% Natural</h3>
-            <p>Plant-based ingredients free from harsh chemicals.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">💧</div>
-            <h3>Deep Hydration</h3>
-            <p>Locks in moisture for a smooth, glowing complexion.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">🐰</div>
-            <h3>Cruelty-Free</h3>
-            <p>Never tested on animals, always safe for daily use.</p>
-        </div>
-        <div class="feature-card">
-            <div class="feature-icon">✨</div>
-            <h3>Dermatologist Tested</h3>
-            <p>Clinically proven gentle formulas for sensitive skin.</p>
-        </div>
-    </section>
+        <!-- HERO SLIDESHOW -->
+        <section class="hero-slider" id="heroSlider">
+            <div class="slide active" style="background-image: url('Photos/HeroImage.jpeg');"></div>
+            <div class="slide" style="background-image: url('Photos/Tracker.jpeg');"></div>
+            <div class="slide" style="background-image: url('Photos/Oil.jpeg');"></div>
+            <div class="slide" style="background-image: url('Photos/Butter1.jpeg');"></div>
+            <div class="slide" style="background-image: url('Photos/Lotion.jpeg');"></div>
 
-    <!-- ==================== FREE TRACKER SECTION ==================== -->
-    <section class="tracker-section" id="tracker">
-        <div class="tracker-text">
-            <span class="eyebrow">Free Gift · PDF Download</span>
-            <h2>Your Free Habit &amp; Skincare Tracker</h2>
-            <p>
-                We are gifting a <span class="highlight">free Habit &amp; Skincare Tracker</span> to everyone
-                who wants to build consistency. Fill it out daily, celebrate your progress, and take small,
-                intentional steps toward your goals.
-            </p>
-            <p>
-                Track your habits, skin routine, and daily wins in one beautiful visual guide —
-                designed to keep you motivated and on track from your first glass of water to the last
-                step of your evening routine. <span class="highlight">Small habits, healthy skin, happy you. 🤍</span>
-            </p>
-            <button class="download-btn" onclick="downloadTracker()">
-                ⬇ Download Your Free Tracker
-            </button>
-            <p class="tracker-note">
-                Click to download the PDF instantly and start tracking today! 💌
-            </p>
-        </div>
-        <div class="tracker-image-box">
-            <!-- Tracker preview image: same style as the hero image -->
-            <img src="Photos/Tracker.jpeg" alt="Dão Derma Habit & Skincare Tracker"
-                 onerror="this.src='https://via.placeholder.com/700x700/ffffff/7b1113?text=Your+Skincare+Tracker'">
-        </div>
-    </section>
-
-    <!-- ==================== VIEW 5 (Part A): ADMIN DASHBOARD ==================== -->
-    <section class="admin-section" id="adminSection">
-        <h2>Admin Dashboard – Add New Product</h2>
-        <form class="admin-form" onsubmit="addNewProduct(event)">
-            <input type="text" id="newName" placeholder="Product Name" required>
-            <select id="newCategory" required>
-                <option value="Body Oil">Body Oil</option>
-                <option value="Body Lotion">Body Lotion</option>
-                <option value="Body Butter">Body Butter</option>
-                <option value="Body Wash">Body Wash</option>
-                <option value="Body Scrub">Body Scrub</option>
-            </select>
-            <input type="number" id="newPrice" placeholder="Price ($)" min="0" step="0.01" required>
-            <input type="text" id="newImage" placeholder="Image filename (e.g. Photos/New.jpeg)">
-            <input type="text" id="newDesc" placeholder="Short Description" required>
-            <button type="submit">+ Add Product</button>
-        </form>
-    </section>
-
-    <!-- ==================== VIEW 2: SHOP / PRODUCTS ==================== -->
-    <section class="section-wrapper" id="shop">
-        <div class="section-top">
-            <div>
-                <h2>Our Skincare Collection</h2>
-                <p style="color:var(--text-muted);">Handpicked formulas for body oil, lotion, body butter &amp; body wash.</p>
-            </div>
-            <select class="filter-select" id="categoryFilter" onchange="renderProducts()">
-                <option value="All">All Categories</option>
-                <option value="Body Oil">Body Oil</option>
-                <option value="Body Lotion">Body Lotion</option>
-                <option value="Body Butter">Body Butter</option>
-                <option value="Body Wash">Body Wash</option>
-                <option value="Body Scrub">Body Scrub</option>
-            </select>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
-    </section>
-
-    <!-- ==================== ABOUT SECTION ==================== -->
-    <section class="section-wrapper" id="about">
-        <div class="about-grid">
-            <div>
-                <h2>About Dão Derma</h2>
-                <p>
-                    <strong>Dao Derma was born from a simple belief:</strong> that true beauty begins with
-                    healthy, respected skin. What started as a personal ritual — a few carefully chosen
-                    oils and butters blended at home — slowly grew into a full philosophy of self-care
-                    that we now share with you.
-                </p>
-                <p>
-                    Our story found its soul in <strong>Paris</strong>, the city where timeless elegance
-                    and modern skincare science meet. During our journey there, we fell in love with the
-                    way Parisian women treat their daily routine — not as a chore, but as a quiet, almost
-                    sacred moment of self-respect. We took that inspiration home and rebuilt it around
-                    <strong>natural, plant-based ingredients</strong> that work gently yet visibly on real skin.
-                </p>
-                <p>
-                    Every formula at Dão Derma is developed with the same care you would put into a
-                    handwritten letter. We source botanicals, shea butter, coconut oil, and softening
-                    vitamins from trusted suppliers, then blend them in small, mindful batches so that
-                    each jar and bottle reaches you at its freshest and most effective. No harsh chemicals,
-                    no shortcuts — only clean ingredients that your skin can understand.
-                </p>
-                <p>
-                    We believe skincare should feel like a moment of calm, not a complicated routine.
-                    That is why our collection — from deeply nourishing body butters to lightweight,
-                    fast-absorbing body oils — is designed to be <strong>simple, honest, and kind</strong>.
-                    Whether you are building your first routine or refining one you already love,
-                    Dão Derma is here to support every step of your journey.
-                </p>
-                <p>
-                    <strong>Our promise is constant:</strong> cruelty-free formulas, dermatologist-tested
-                    gentleness, and results you can feel. Because we don't just make skincare — we make
-                    rituals that help you feel at home in your own skin. 🤍
-                </p>
-            </div>
-            <div class="about-stats">
-                <div class="stat-box">
-                    <span class="num">100%</span>
-                    <span class="lbl">Natural Ingredients</span>
-                </div>
-                <div class="stat-box">
-                    <span class="num">0</span>
-                    <span class="lbl">Harsh Chemicals</span>
-                </div>
-                <div class="stat-box">
-                    <span class="num">∞</span>
-                    <span class="lbl">Care in Every Jar</span>
-                </div>
-                <div class="stat-box">
-                    <span class="num">Paris</span>
-                    <span class="lbl">Inspired Philosophy</span>
+            <div class="hero-content">
+                <span class="eyebrow">Natural Cosmetics · Paris Inspired</span>
+                <h1>Natural Radiance for Every Skin</h1>
+                <p>Dão Derma combines pure botanical extracts with modern dermatological science to give your skin the care it truly deserves.</p>
+                <div class="hero-buttons">
+                    <a onclick="showPage('products')" class="btn-primary">Explore Products</a>
+                    <a href="#about" class="btn-outline">Our Story</a>
                 </div>
             </div>
-        </div>
-    </section>
 
-    <!-- ==================== VIEW 3: PRODUCT DETAIL MODAL ==================== -->
+            <div class="slider-dots" id="sliderDots"></div>
+        </section>
+
+        <!-- FEATURES -->
+        <section class="features-strip" id="features">
+            <div class="feature-card">
+                <div class="feature-icon">🌿</div>
+                <h3>100% Natural</h3>
+                <p>Plant-based ingredients free from harsh chemicals.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">💧</div>
+                <h3>Deep Hydration</h3>
+                <p>Locks in moisture for a smooth, glowing complexion.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🐰</div>
+                <h3>Cruelty-Free</h3>
+                <p>Never tested on animals, always safe for daily use.</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">✨</div>
+                <h3>Dermatologist Tested</h3>
+                <p>Clinically proven gentle formulas for sensitive skin.</p>
+            </div>
+        </section>
+
+        <!-- TRACKER -->
+        <section class="tracker-section" id="tracker">
+            <div class="tracker-text">
+                <span class="eyebrow">Free Gift · PDF Download</span>
+                <h2>Your Free Habit &amp; Skincare Tracker</h2>
+                <p>
+                    We are gifting a <span class="highlight">free Habit &amp; Skincare Tracker</span> to everyone
+                    who wants to build consistency. Fill it out daily, celebrate your progress, and take small,
+                    intentional steps toward your goals.
+                </p>
+                <p>
+                    Track your habits, skin routine, and daily wins in one beautiful visual guide —
+                    designed to keep you motivated and on track from your first glass of water to the last
+                    step of your evening routine. <span class="highlight">Small habits, healthy skin, happy you. 🤍</span>
+                </p>
+                <button class="download-btn" onclick="downloadTracker()">
+                    ⬇ Download Your Free Tracker
+                </button>
+                <p class="tracker-note">
+                    Click to download the PDF instantly and start tracking today! 💌
+                </p>
+            </div>
+            <div class="tracker-image-box">
+                <img src="Photos/Tracker.jpeg" alt="Dão Derma Habit & Skincare Tracker"
+                     onerror="this.src='https://via.placeholder.com/700x700/ffffff/7b1113?text=Your+Skincare+Tracker'">
+            </div>
+        </section>
+
+        <!-- ABOUT -->
+        <section class="section-wrapper" id="about">
+            <div class="about-grid">
+                <div>
+                    <h2>About Dão Derma</h2>
+                    <p>
+                        <strong>Dao Derma was born from a simple belief:</strong> that true beauty begins with
+                        healthy, respected skin. What started as a personal ritual — a few carefully chosen
+                        oils and butters blended at home — slowly grew into a full philosophy of self-care
+                        that we now share with you.
+                    </p>
+                    <p>
+                        Our story found its soul in <strong>Paris</strong>, the city where timeless elegance
+                        and modern skincare science meet. During our journey there, we fell in love with the
+                        way Parisian women treat their daily routine — not as a chore, but as a quiet, almost
+                        sacred moment of self-respect. We took that inspiration home and rebuilt it around
+                        <strong>natural, plant-based ingredients</strong> that work gently yet visibly on real skin.
+                    </p>
+                    <p>
+                        Every formula at Dão Derma is developed with the same care you would put into a
+                        handwritten letter. We source botanicals, shea butter, coconut oil, and softening
+                        vitamins from trusted suppliers, then blend them in small, mindful batches so that
+                        each jar and bottle reaches you at its freshest and most effective. No harsh chemicals,
+                        no shortcuts — only clean ingredients that your skin can understand.
+                    </p>
+                    <p>
+                        We believe skincare should feel like a moment of calm, not a complicated routine.
+                        That is why our collection — from deeply nourishing body butters to lightweight,
+                        fast-absorbing body oils — is designed to be <strong>simple, honest, and kind</strong>.
+                        Whether you are building your first routine or refining one you already love,
+                        Dão Derma is here to support every step of your journey.
+                    </p>
+                    <p>
+                        <strong>Our promise is constant:</strong> cruelty-free formulas, dermatologist-tested
+                        gentleness, and results you can feel. Because we don't just make skincare — we make
+                        rituals that help you feel at home in your own skin. 🤍
+                    </p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-box">
+                        <span class="num">100%</span>
+                        <span class="lbl">Natural Ingredients</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="num">0</span>
+                        <span class="lbl">Harsh Chemicals</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="num">∞</span>
+                        <span class="lbl">Care in Every Jar</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="num">Paris</span>
+                        <span class="lbl">Inspired Philosophy</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ==================== PAGE: PRODUCTS ==================== -->
+    <div class="page" id="page-products">
+
+        <!-- ADMIN DASHBOARD -->
+        <section class="admin-section" id="adminSection">
+            <h2>Admin Dashboard – Add New Product</h2>
+            <form class="admin-form" onsubmit="addNewProduct(event)">
+                <input type="text" id="newName" placeholder="Product Name" required>
+                <select id="newCategory" required>
+                    <option value="Body Oil">Body Oil</option>
+                    <option value="Body Lotion">Body Lotion</option>
+                    <option value="Body Butter">Body Butter</option>
+                    <option value="Body Wash">Body Wash</option>
+                    <option value="Body Scrub">Body Scrub</option>
+                </select>
+                <input type="number" id="newPrice" placeholder="Price ($)" min="0" step="0.01" required>
+                <input type="text" id="newImage" placeholder="Image filename (e.g. Photos/New.jpeg)">
+                <input type="text" id="newDesc" placeholder="Short Description" required>
+                <button type="submit">+ Add Product</button>
+            </form>
+        </section>
+
+        <!-- SHOP -->
+        <section class="section-wrapper" id="shop">
+            <div class="section-top">
+                <div>
+                    <h2>Our Skincare Collection</h2>
+                    <p style="color:var(--text-muted);">Handpicked formulas for body oil, lotion, body butter, wash &amp; scrub.</p>
+                </div>
+                <select class="filter-select" id="categoryFilter" onchange="renderProducts()">
+                    <option value="All">All Categories</option>
+                    <option value="Body Oil">Body Oil</option>
+                    <option value="Body Lotion">Body Lotion</option>
+                    <option value="Body Butter">Body Butter</option>
+                    <option value="Body Wash">Body Wash</option>
+                    <option value="Body Scrub">Body Scrub</option>
+                </select>
+            </div>
+
+            <div class="product-grid" id="productGrid"></div>
+        </section>
+    </div>
+
+    <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
     <div class="modal-overlay" id="detailModal">
         <div class="modal-card">
             <button class="modal-close" onclick="closeDetailModal()">✕</button>
@@ -1123,7 +1235,7 @@
         </div>
     </div>
 
-    <!-- ==================== VIEW 4: CART DRAWER ==================== -->
+    <!-- ==================== CART DRAWER ==================== -->
     <aside class="cart-drawer" id="cartDrawer">
         <div class="cart-header">
             <h3>Your Shopping Cart</h3>
@@ -1139,7 +1251,7 @@
         </div>
     </aside>
 
-    <!-- ==================== VIEW 5 (Part B): LOGIN MODAL ==================== -->
+    <!-- ==================== LOGIN MODAL ==================== -->
     <div class="modal-overlay" id="loginModal">
         <div class="login-modal-box">
             <button class="modal-close" onclick="closeLoginModal()">✕</button>
@@ -1181,23 +1293,21 @@
             <div class="footer-col">
                 <h4>Quick Links</h4>
                 <ul>
-                    <li><a href="#home">Home</a></li>
-                    <li><a href="#tracker">Free Tracker</a></li>
-                    <li><a href="#shop">Shop</a></li>
-                    <li><a href="#about">About Us</a></li>
+                    <li><a onclick="showPage('home')">Home</a></li>
+                    <li><a onclick="showPage('products')">Products</a></li>
+                    <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
+                    <li><a href="#about" onclick="showPage('home')">About Us</a></li>
                 </ul>
             </div>
             <div class="footer-col">
                 <h4>Get in Touch</h4>
                 <div class="social-links">
-                    <!-- WhatsApp: replace with your real number -->
                     <a href="https://wa.me/+963950547644" target="_blank" rel="noopener">
                         <svg viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
                             <path d="M16.004 3C8.832 3 3 8.83 3 16c0 2.29.6 4.52 1.73 6.49L3 29l6.7-1.68A13 13 0 0 0 16 29c7.17 0 13-5.83 13-13S23.176 3 16.004 3zm0 23.6c-2.02 0-4-.54-5.73-1.57l-.41-.24-3.98 1 1.07-3.88-.27-.43A10.6 10.6 0 0 1 5.4 16c0-5.85 4.76-10.6 10.6-10.6 5.85 0 10.6 4.75 10.6 10.6s-4.75 10.6-10.6 10.6zm5.8-7.94c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.72.16-.21.32-.83 1.03-1.02 1.24-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.6-1.9-1.78-2.22-.19-.32-.02-.5.14-.66.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.73-.98-2.37-.26-.62-.52-.54-.72-.55-.19-.01-.4-.01-.62-.01-.21 0-.56.08-.85.4-.29.32-1.11 1.08-1.11 2.63 0 1.55 1.13 3.05 1.29 3.26.16.21 2.23 3.4 5.4 4.77.75.32 1.34.51 1.8.66.76.24 1.44.2 1.98.12.6-.09 1.85-.76 2.11-1.49.26-.72.26-1.35.18-1.48-.08-.13-.29-.21-.61-.37z"/>
                         </svg>
                         WhatsApp Us
                     </a>
-                    <!-- Instagram: replace with your real handle -->
                     <a href="https://www.instagram.com/dao.derma" target="_blank" rel="noopener">
                         <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
                             <path d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.2 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.3 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.2 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .3-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.2-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.3-1-.4-2.2-.1-1.3-.1-1.7-.1-4.9s0-3.6.1-4.9c.1-1.2.2-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.3 2.2-.4 1.3-.1 1.7-.1 4.9-.1zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.5.2-1.8.3-.4.1-.7.3-1 .5-.2.2-.4.6-.5 1-.1.3-.2.7-.3 1.8-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.5.3 1.8.1.4.3.7.5 1 .3.3.6.4 1 .5.3.1.7.2 1.8.3 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.5-.2 1.8-.3.4-.1.7-.3 1-.5.3-.3.4-.6.5-1 .1-.3.2-.7.3-1.8.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.5-.3-1.8-.1-.4-.3-.7-.5-1-.3-.3-.6-.4-1-.5-.3-.1-.7-.2-1.8-.3-1.2-.1-1.6-.1-4.7-.1zm0 3.1a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 8.2a3.2 3.2 0 1 0 0-6.4 3.2 3.2 0 0 0 0 6.4zm5.2-8.4a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4z"/>
@@ -1369,9 +1479,64 @@
             localStorage.setItem("daoProducts", JSON.stringify(products));
         }
 
-        // ==================== 2. RENDER PRODUCTS ====================
+        // ==================== 2. PAGE SWITCHING ====================
+        function showPage(page) {
+            document.getElementById("page-home").classList.toggle("active", page === "home");
+            document.getElementById("page-products").classList.toggle("active", page === "products");
+            document.getElementById("navHome").style.color = page === "home" ? "var(--brand-red)" : "";
+            document.getElementById("navProducts").style.color = page === "products" ? "var(--brand-red)" : "";
+            if (page === "products") {
+                renderProducts();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+            } else {
+                // إذا المستخدم ضغط على رابط قسم داخلي، نتركه ينتقل
+                if (!location.hash || location.hash === "#home") {
+                    window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+            }
+        }
+
+        // ==================== 3. HERO SLIDER ====================
+        let slideIndex = 0;
+        let slideTimer = null;
+
+        function initSlider() {
+            const slides = document.querySelectorAll(".hero-slider .slide");
+            const dotsContainer = document.getElementById("sliderDots");
+            dotsContainer.innerHTML = "";
+
+            slides.forEach((_, i) => {
+                const btn = document.createElement("button");
+                btn.onclick = () => goToSlide(i);
+                if (i === 0) btn.classList.add("active");
+                dotsContainer.appendChild(btn);
+            });
+
+            startSlider();
+        }
+
+        function goToSlide(index) {
+            const slides = document.querySelectorAll(".hero-slider .slide");
+            const dots = document.querySelectorAll(".slider-dots button");
+            if (!slides.length) return;
+
+            slideIndex = (index + slides.length) % slides.length;
+
+            slides.forEach((s, i) => s.classList.toggle("active", i === slideIndex));
+            dots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
+        }
+
+        function startSlider() {
+            if (slideTimer) clearInterval(slideTimer);
+            slideTimer = setInterval(() => {
+                goToSlide(slideIndex + 1);
+            }, 3000); // كل 3 ثواني
+        }
+
+        // ==================== 4. RENDER PRODUCTS ====================
         function renderProducts() {
             const grid = document.getElementById("productGrid");
+            if (!grid) return;
             const filter = document.getElementById("categoryFilter").value;
             grid.innerHTML = "";
 
@@ -1412,7 +1577,7 @@
             });
         }
 
-        // ==================== 3. PRODUCT DETAIL MODAL ====================
+        // ==================== 5. PRODUCT DETAIL MODAL ====================
         function openDetail(id) {
             const prod = products.find(p => p.id === id);
             if (!prod) return;
@@ -1446,7 +1611,7 @@
             document.getElementById("detailModal").classList.remove("active");
         }
 
-        // ==================== 4. CART MANAGEMENT ====================
+        // ==================== 6. CART MANAGEMENT ====================
         function addToCart(id) {
             const existing = cart.find(item => item.id === id);
             if (existing) {
@@ -1545,7 +1710,7 @@
             window.open(url, "_blank");
         }
 
-        // ==================== 5. ADMIN ADD / DELETE ====================
+        // ==================== 7. ADMIN ADD / DELETE ====================
         function addNewProduct(e) {
             e.preventDefault();
             if (currentUser.toLowerCase() !== "admin") return;
@@ -1599,7 +1764,7 @@
             }
         }
 
-        // ==================== 6. LOGIN / LOGOUT ====================
+        // ==================== 8. LOGIN / LOGOUT ====================
         function openLoginModal() {
             document.getElementById("loginModal").classList.add("active");
             document.getElementById("loginUserError").classList.remove("show");
@@ -1675,7 +1840,7 @@
             renderProducts();
         }
 
-        // ==================== 7. TRACKER DOWNLOAD ====================
+        // ==================== 9. TRACKER DOWNLOAD ====================
         function downloadTracker() {
             const link = document.createElement("a");
             link.href = "tracker.pdf";
@@ -1685,7 +1850,7 @@
             document.body.removeChild(link);
         }
 
-        // ==================== 8. SCROLL TO TOP ====================
+        // ==================== 10. SCROLL TO TOP ====================
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
@@ -1703,6 +1868,7 @@
         window.onload = function () {
             updateAuthUI();
             updateCartUI();
+            initSlider();
         };
     </script>
 </body>
