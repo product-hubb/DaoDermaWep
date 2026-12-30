@@ -158,7 +158,7 @@
             border-radius: 20px;
         }
 
-        /* ==================== NEW HERO SLIDESHOW ==================== */
+        /* ==================== HERO SLIDESHOW ==================== */
         .hero-slider {
             position: relative;
             width: 100%;
@@ -583,17 +583,22 @@
 
         .btn-delete:hover { background: var(--danger); color: white; }
 
-        /* ==================== REVIEWS PAGE ==================== */
-        .reviews-header {
+        /* ==================== REVIEWS SECTION (IN HOME) ==================== */
+        .reviews-section {
             max-width: 1250px;
-            margin: 50px auto 20px;
+            margin: 40px auto 70px;
             padding: 0 25px;
+            scroll-margin-top: 100px;
+        }
+
+        .reviews-header {
             text-align: center;
+            margin-bottom: 30px;
         }
 
         .reviews-header h2 {
             color: var(--brand-red);
-            font-size: 2.4rem;
+            font-size: 2.2rem;
             margin-bottom: 10px;
         }
 
@@ -618,13 +623,40 @@
 
         .reviews-summary .stars { color: #f5a623; letter-spacing: 2px; }
 
+        .reviews-toggle-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--brand-red);
+            color: #fff;
+            border: none;
+            padding: 13px 30px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(123,17,19,0.22);
+        }
+
+        .reviews-toggle-btn:hover {
+            background: var(--brand-light);
+            transform: translateY(-2px);
+            box-shadow: 0 12px 26px rgba(123,17,19,0.32);
+        }
+
         .reviews-grid {
-            max-width: 1250px;
-            margin: 30px auto 70px;
-            padding: 0 25px;
-            display: grid;
+            display: none;
             grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
             gap: 24px;
+            margin-top: 30px;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .reviews-grid.open { display: grid; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .review-card {
@@ -1153,7 +1185,6 @@
                 <ul>
                     <li><a onclick="showPage('home')" id="navHome">Home</a></li>
                     <li><a onclick="showPage('products')" id="navProducts">Products</a></li>
-                    <li><a onclick="showPage('reviews')" id="navReviews">Reviews</a></li>
                     <li><a href="#features" onclick="showPage('home')">Why Us</a></li>
                     <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
                     <li><a href="#about" onclick="showPage('home')">About</a></li>
@@ -1165,7 +1196,7 @@
                 <button class="cart-btn" onclick="toggleCart()">
                     🛒 Cart <span id="cartCount" class="cart-count">0</span>
                 </button>
-                <button id="signinBtn" class="signin-btn" onclick="openSignupModal()">Sign In</button>
+                <button id="signinBtn" class="signin-btn" onclick="openSignupModal()">Sign Up</button>
                 <button id="authBtn" class="login-btn" onclick="openLoginModal()">Login</button>
             </div>
         </div>
@@ -1245,6 +1276,24 @@
                 <img src="Photos/tracker.jpg" alt="Dão Derma Habit & Skincare Tracker"
                      onerror="this.src='https://via.placeholder.com/700x700/ffffff/7b1113?text=Your+Skincare+Tracker'">
             </div>
+        </section>
+
+        <!-- REVIEWS (HIDDEN BY DEFAULT) -->
+        <section class="reviews-section" id="reviewsSection">
+            <div class="reviews-header">
+                <h2>Customer Reviews</h2>
+                <p>Real experiences from customers who made Dão Derma part of their daily routine.</p>
+                <div class="reviews-summary">
+                    <span class="stars">★★★★★</span>
+                    <span>4.9 / 5 · Based on 18 verified reviews</span>
+                </div>
+                <div style="margin-top: 22px;">
+                    <button class="reviews-toggle-btn" id="reviewsToggleBtn" onclick="toggleReviews()">
+                        ✨ Show Reviews
+                    </button>
+                </div>
+            </div>
+            <div class="reviews-grid" id="reviewsGrid"></div>
         </section>
 
         <!-- ABOUT -->
@@ -1348,20 +1397,6 @@
 
             <div class="product-grid" id="productGrid"></div>
         </section>
-    </div>
-
-    <!-- ==================== PAGE: REVIEWS ==================== -->
-    <div class="page" id="page-reviews">
-        <div class="reviews-header">
-            <h2>Customer Reviews</h2>
-            <p>Real experiences from customers who made Dão Derma part of their daily routine.</p>
-            <div class="reviews-summary">
-                <span class="stars">★★★★★</span>
-                <span>4.9 / 5 · Based on 18 verified reviews</span>
-            </div>
-        </div>
-
-        <div class="reviews-grid" id="reviewsGrid"></div>
     </div>
 
     <!-- ==================== PRODUCT DETAIL MODAL ==================== -->
@@ -1477,7 +1512,6 @@
                 <ul>
                     <li><a onclick="showPage('home')">Home</a></li>
                     <li><a onclick="showPage('products')">Products</a></li>
-                    <li><a onclick="showPage('reviews')">Reviews</a></li>
                     <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
                     <li><a href="#about" onclick="showPage('home')">About Us</a></li>
                 </ul>
@@ -1801,17 +1835,12 @@
         function showPage(page) {
             document.getElementById("page-home").classList.toggle("active", page === "home");
             document.getElementById("page-products").classList.toggle("active", page === "products");
-            document.getElementById("page-reviews").classList.toggle("active", page === "reviews");
 
             document.getElementById("navHome").style.color = page === "home" ? "var(--brand-red)" : "";
             document.getElementById("navProducts").style.color = page === "products" ? "var(--brand-red)" : "";
-            document.getElementById("navReviews").style.color = page === "reviews" ? "var(--brand-red)" : "";
 
             if (page === "products") {
                 renderProducts();
-                window.scrollTo({ top: 0, behavior: "smooth" });
-            } else if (page === "reviews") {
-                renderReviews();
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else {
                 if (!location.hash || location.hash === "#home") {
@@ -1820,7 +1849,20 @@
             }
         }
 
-        // ==================== 4. RENDER REVIEWS ====================
+        // ==================== 4. REVIEWS TOGGLE (IN HOME) ====================
+        function toggleReviews() {
+            const grid = document.getElementById("reviewsGrid");
+            const btn = document.getElementById("reviewsToggleBtn");
+            const isOpen = grid.classList.toggle("open");
+
+            if (isOpen) {
+                renderReviews();
+                btn.innerHTML = "🙈 Hide Reviews";
+            } else {
+                btn.innerHTML = "✨ Show Reviews";
+            }
+        }
+
         function renderReviews() {
             const grid = document.getElementById("reviewsGrid");
             if (!grid) return;
@@ -2155,7 +2197,6 @@
 
             if (!valid) return;
 
-            // تحقق من الحسابات المسجلة (إذا مش أدمن)
             if (user.toLowerCase() !== "admin") {
                 const acc = accounts.find(a => a.username.toLowerCase() === user.toLowerCase());
                 if (acc && acc.password !== pass) {
@@ -2232,7 +2273,6 @@
 
             let valid = true;
 
-            // Username
             if (user.length < 3) {
                 userErr.textContent = "Username must be at least 3 characters.";
                 userErr.classList.add("show");
@@ -2245,7 +2285,6 @@
                 userErr.classList.remove("show");
             }
 
-            // Email
             const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
             if (!emailRegex.test(email)) {
                 emailErr.classList.add("show");
@@ -2254,7 +2293,6 @@
                 emailErr.classList.remove("show");
             }
 
-            // Password
             if (pass.length < 6) {
                 passErr.classList.add("show");
                 valid = false;
@@ -2262,7 +2300,6 @@
                 passErr.classList.remove("show");
             }
 
-            // Confirm
             if (confirm !== pass) {
                 confirmErr.classList.add("show");
                 valid = false;
@@ -2275,7 +2312,6 @@
             accounts.push({ username: user, email, password: pass });
             saveAccounts();
 
-            // تسجيل دخول تلقائي
             currentUser = user;
             localStorage.setItem("daoUser", currentUser);
 
@@ -2313,7 +2349,6 @@
             updateAuthUI();
             updateCartUI();
             initSlider();
-            renderReviews();
         };
     </script>
 </body>
