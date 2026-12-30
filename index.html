@@ -16,7 +16,7 @@
             --text-main: #2b2b2b;
             --text-muted: #6e6e6e;
             --border: #eadcdc;
-            --success: #530a0a;
+            --success: #2e7d32;
             --danger: #c62828;
             --warning: #ed6c02;
             --shadow: 0 10px 30px rgba(123, 17, 19, 0.07);
@@ -1289,19 +1289,17 @@
             color: var(--brand-red);
         }
 
-        /* ==================== ADMIN PANEL (in products page) ==================== */
+        /* ==================== ADMIN PANEL (in admin page) ==================== */
         .admin-section {
-            display: none;
+            display: block;
             max-width: 1250px;
-            margin: 40px auto;
+            margin: 0 0 40px 0;
             padding: 30px;
             background: #ffffff;
             border: 2px solid var(--brand-red);
             border-radius: 18px;
             box-shadow: var(--shadow);
         }
-
-        .admin-section.active { display: block; }
 
         .admin-section h2 { color: var(--brand-red); margin-bottom: 20px; }
 
@@ -1468,7 +1466,6 @@
             .hero-slider { height: 65vh; min-height: 460px; }
             .tracker-section { grid-template-columns: 1fr; }
             .tracker-section .tracker-image-box { order: -1; }
-            .about-grid { grid-template-columns: 1fr; padding: 32px; }
             .modal-card { grid-template-columns: 1fr; }
             .modal-img img { min-height: 220px; max-height: 250px; }
             .about-intro { padding: 32px 24px; }
@@ -1677,26 +1674,6 @@
     <!-- ==================== PAGE: PRODUCTS ==================== -->
     <div class="page" id="page-products">
 
-        <!-- ADMIN QUICK ADD (in products page) -->
-        <section class="admin-section" id="adminSection">
-            <h2>Admin Dashboard – Add New Product</h2>
-            <form class="admin-form" onsubmit="addNewProduct(event)">
-                <input type="text" id="newName" placeholder="Product Name" required>
-                <select id="newCategory" required>
-                    <option value="Body Oil">Body Oil</option>
-                    <option value="Body Lotion">Body Lotion</option>
-                    <option value="Body Butter">Body Butter</option>
-                    <option value="Body Wash">Body Wash</option>
-                    <option value="Body Scrub">Body Scrub</option>
-                </select>
-                <input type="number" id="newPrice" placeholder="Price ($)" min="0" step="0.01" required>
-                <input type="number" id="newStock" placeholder="Initial Stock" min="0" value="20" required>
-                <input type="text" id="newImage" placeholder="Image filename (e.g. Photos/New.jpeg)">
-                <input type="text" id="newDesc" placeholder="Short Description" required>
-                <button type="submit">+ Add Product</button>
-            </form>
-        </section>
-
         <!-- SHOP -->
         <section class="section-wrapper" id="shop">
             <div class="section-top">
@@ -1726,6 +1703,26 @@
 
             <!-- Stats -->
             <div class="admin-stats-grid" id="adminStatsGrid"></div>
+
+            <!-- Add New Product -->
+            <section class="admin-section" id="adminSection">
+                <h2>Add New Product</h2>
+                <form class="admin-form" onsubmit="addNewProduct(event)">
+                    <input type="text" id="newName" placeholder="Product Name" required>
+                    <select id="newCategory" required>
+                        <option value="Body Oil">Body Oil</option>
+                        <option value="Body Lotion">Body Lotion</option>
+                        <option value="Body Butter">Body Butter</option>
+                        <option value="Body Wash">Body Wash</option>
+                        <option value="Body Scrub">Body Scrub</option>
+                    </select>
+                    <input type="number" id="newPrice" placeholder="Price ($)" min="0" step="0.01" required>
+                    <input type="number" id="newStock" placeholder="Initial Stock" min="0" value="20" required>
+                    <input type="text" id="newImage" placeholder="Image filename (e.g. Photos/New.jpeg)">
+                    <input type="text" id="newDesc" placeholder="Short Description" required>
+                    <button type="submit">+ Add Product</button>
+                </form>
+            </section>
 
             <!-- Inventory Table -->
             <div class="admin-table-wrap">
@@ -2125,7 +2122,6 @@
         let cart = JSON.parse(localStorage.getItem("daoCart")) || [];
         let accounts = JSON.parse(localStorage.getItem("daoAccounts")) || [];
 
-        // Ensure stock/sold exist on all products (backward compatibility)
         products = products.map(p => ({
             ...p,
             stock: p.stock !== undefined ? p.stock : 20,
@@ -2146,7 +2142,6 @@
 
         // ==================== 3. PAGE SWITCHING ====================
         function showPage(page) {
-            // Guard: admin page only for admin
             if (page === "admin" && !isAdmin()) {
                 page = "home";
             }
@@ -2263,11 +2258,6 @@
                 const card = document.createElement("div");
                 card.className = "product-card";
 
-                const adminBtns = isAdmin()
-                    ? `<button class="btn-edit" onclick="openEditModal(${prod.id})">Edit</button>
-                       <button class="btn-delete" onclick="deleteProduct(${prod.id})">Delete</button>`
-                    : "";
-
                 const teaser = prod.description.length > 110
                     ? prod.description.slice(0, 110) + "…"
                     : prod.description;
@@ -2285,7 +2275,6 @@
                             <div class="card-btns">
                                 <button class="btn-view" onclick="openDetail(${prod.id})">Details</button>
                                 <button class="btn-add-cart" onclick="addToCart(${prod.id})">+ Cart</button>
-                                ${adminBtns}
                             </div>
                         </div>
                     </div>
@@ -2387,7 +2376,6 @@
         function renderAdminDashboard() {
             if (!isAdmin()) return;
 
-            // Stats
             const statsGrid = document.getElementById("adminStatsGrid");
             const totalProducts = products.length;
             const totalStock = products.reduce((s, p) => s + (p.stock || 0), 0);
@@ -2418,7 +2406,6 @@
                 </div>
             `;
 
-            // Sort products
             const sortBy = document.getElementById("adminSort").value;
             const sorted = [...products].sort((a, b) => {
                 if (sortBy === "name") return a.name.localeCompare(b.name);
@@ -2585,7 +2572,6 @@
                     `   Qty: ${item.qty} × $${prod.price} = $${subtotal}`
                 );
 
-                // Record sale for admin dashboard
                 prod.sold = (prod.sold || 0) + item.qty;
                 prod.stock = Math.max(0, (prod.stock || 0) - item.qty);
             });
@@ -2722,7 +2708,6 @@
             currentUser = "";
             localStorage.removeItem("daoUser");
             updateAuthUI();
-            // If on admin page, redirect to home
             if (document.getElementById("page-admin").classList.contains("active")) {
                 showPage("home");
             }
@@ -2732,7 +2717,6 @@
             const pill = document.getElementById("userPill");
             const authBtn = document.getElementById("authBtn");
             const signinBtn = document.getElementById("signinBtn");
-            const adminSec = document.getElementById("adminSection");
             const adminNav = document.getElementById("navAdmin");
 
             if (currentUser) {
@@ -2743,10 +2727,8 @@
                 signinBtn.style.display = "none";
 
                 if (isAdmin()) {
-                    adminSec.classList.add("active");
                     adminNav.classList.add("show");
                 } else {
-                    adminSec.classList.remove("active");
                     adminNav.classList.remove("show");
                 }
             } else {
@@ -2755,7 +2737,6 @@
                 authBtn.onclick = openLoginModal;
                 signinBtn.style.display = "inline-block";
                 signinBtn.onclick = openSignupModal;
-                adminSec.classList.remove("active");
                 adminNav.classList.remove("show");
             }
             renderProducts();
