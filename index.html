@@ -360,6 +360,155 @@
         .feature-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
         .feature-card p { font-size: 0.88rem; color: var(--text-muted); }
 
+        /* ==================== NEWS SECTION (HOME) ==================== */
+        .news-section {
+            max-width: 1250px;
+            margin: 60px auto;
+            padding: 0 25px;
+            scroll-margin-top: 100px;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .news-header h2 {
+            color: var(--brand-red);
+            font-size: 2.2rem;
+        }
+
+        .news-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .news-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--brand-red);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(123, 17, 19, 0.12);
+        }
+
+        .news-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .news-badge.announcement { background: #e8f5e9; color: var(--success); }
+        .news-badge.news { background: var(--brand-soft); color: var(--brand-red); }
+        .news-badge.product { background: #fff3e0; color: var(--warning); }
+
+        .news-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .news-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .news-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            margin-top: auto;
+        }
+
+        .news-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            background: #ffffff;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+        }
+
+        /* Admin news management */
+        .admin-news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .admin-news-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background: var(--brand-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            flex-wrap: wrap;
+        }
+
+        .admin-news-item .news-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .admin-news-item .news-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .admin-news-item .news-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .admin-news-item .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
+
         /* ==================== TRACKER SECTION ==================== */
         .tracker-section {
             max-width: 1250px;
@@ -1481,6 +1630,8 @@
             .scroll-top-btn svg { width: 20px; height: 20px; }
             .reviews-grid { grid-template-columns: 1fr; }
             .edit-modal-row { grid-template-columns: 1fr; }
+            .news-grid { grid-template-columns: 1fr; }
+            .news-header h2 { font-size: 1.7rem; }
         }
     </style>
 </head>
@@ -1499,6 +1650,7 @@
                     <li><a onclick="showPage('products')" id="navProducts">Products</a></li>
                     <li><a onclick="showPage('admin')" id="navAdmin" class="admin-nav-link">📊 Admin Dashboard</a></li>
                     <li><a href="#features" onclick="showPage('home')">Why Us</a></li>
+                    <li><a href="#news" onclick="showPage('home')">News</a></li>
                     <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
                     <li><a href="#about" onclick="showPage('home')">About</a></li>
                 </ul>
@@ -1561,6 +1713,17 @@
                 <h3>Dermatologist Tested</h3>
                 <p>Clinically proven gentle formulas for sensitive skin.</p>
             </div>
+        </section>
+
+        <!-- NEWS SECTION -->
+        <section class="news-section" id="news">
+            <div class="news-header">
+                <div>
+                    <h2>📰 Latest News & Announcements</h2>
+                    <p>Stay updated with our newest products, offers, and news.</p>
+                </div>
+            </div>
+            <div class="news-grid" id="newsGrid"></div>
         </section>
 
         <!-- TRACKER -->
@@ -1722,6 +1885,22 @@
                     <input type="text" id="newDesc" placeholder="Short Description" required>
                     <button type="submit">+ Add Product</button>
                 </form>
+            </section>
+
+            <!-- News Management -->
+            <section class="admin-section" id="adminNewsSection">
+                <h2>📰 Manage News & Announcements</h2>
+                <form class="admin-form" onsubmit="addNews(event)">
+                    <input type="text" id="newsTitle" placeholder="News Title" required>
+                    <select id="newsType" required>
+                        <option value="Announcement">Announcement</option>
+                        <option value="News">News</option>
+                        <option value="Product">Product</option>
+                    </select>
+                    <input type="text" id="newsDesc" placeholder="Short Description / Content" required>
+                    <button type="submit">+ Add News</button>
+                </form>
+                <div class="admin-news-list" id="adminNewsList"></div>
             </section>
 
             <!-- Inventory Table -->
@@ -1900,6 +2079,7 @@
                 <ul>
                     <li><a onclick="showPage('home')">Home</a></li>
                     <li><a onclick="showPage('products')">Products</a></li>
+                    <li><a href="#news" onclick="showPage('home')">News</a></li>
                     <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
                     <li><a href="#about" onclick="showPage('home')">About Us</a></li>
                 </ul>
@@ -2116,11 +2296,37 @@
             { name: "Lina Nasser", date: "June 2025", stars: 5, product: "Body Scrub - Vanilla", text: "A creamy scrub that actually softens while exfoliating. The vanilla scent is cozy and warm — I look forward to using it every shower." }
         ];
 
+        // ==================== 2b. DEFAULT NEWS ====================
+        const defaultNews = [
+            {
+                id: 1,
+                title: "Welcome to Dão Derma!",
+                type: "Announcement",
+                description: "We're thrilled to launch our natural skincare line. Explore our collection and find your new favorite ritual.",
+                date: "March 2026"
+            },
+            {
+                id: 2,
+                title: "New: Body Lotion — Bombshell Perfume",
+                type: "Product",
+                description: "Our signature Bombshell Perfume lotion is now available. Warm, elegant scent with rich nourishment.",
+                date: "February 2026"
+            },
+            {
+                id: 3,
+                title: "Free Skincare Tracker Available",
+                type: "Announcement",
+                description: "Download our free Habit & Skincare Tracker PDF and start building consistency today.",
+                date: "February 2026"
+            }
+        ];
+
         // ==================== STATE ====================
         let products = JSON.parse(localStorage.getItem("daoProducts")) || defaultProducts;
         let currentUser = localStorage.getItem("daoUser") || "";
         let cart = JSON.parse(localStorage.getItem("daoCart")) || [];
         let accounts = JSON.parse(localStorage.getItem("daoAccounts")) || [];
+        let newsList = JSON.parse(localStorage.getItem("daoNews")) || defaultNews;
 
         products = products.map(p => ({
             ...p,
@@ -2134,6 +2340,10 @@
 
         function saveAccounts() {
             localStorage.setItem("daoAccounts", JSON.stringify(accounts));
+        }
+
+        function saveNews() {
+            localStorage.setItem("daoNews", JSON.stringify(newsList));
         }
 
         function isAdmin() {
@@ -2159,6 +2369,7 @@
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else if (page === "admin") {
                 renderAdminDashboard();
+                renderAdminNews();
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else {
                 if (!location.hash || location.hash === "#home") {
@@ -2633,11 +2844,27 @@
                 ]
             });
 
+            // Auto-announcement for new product
+            const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+            const now = new Date();
+            newsList.push({
+                id: Date.now() + 1,
+                title: `New: ${name}`,
+                type: "Product",
+                description: `${name} is now available in our ${category} collection. ${description.slice(0, 100)}${description.length > 100 ? "…" : ""}`,
+                date: `${monthNames[now.getMonth()]} ${now.getFullYear()}`
+            });
+            saveNews();
+            renderNews();
+
             saveProducts();
             renderProducts();
-            if (isAdmin()) renderAdminDashboard();
+            if (isAdmin()) {
+                renderAdminDashboard();
+                renderAdminNews();
+            }
             e.target.reset();
-            alert("Product added successfully!");
+            alert("Product added successfully! A news announcement was also created.");
         }
 
         function deleteProduct(id) {
@@ -2839,11 +3066,106 @@
             }
         });
 
+        // ==================== 16. NEWS MANAGEMENT ====================
+        function renderNews() {
+            const grid = document.getElementById("newsGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            if (!newsList.length) {
+                grid.innerHTML = `<div class="news-empty">No news yet. Check back soon! 🤍</div>`;
+                return;
+            }
+
+            const sorted = [...newsList].sort((a, b) => b.id - a.id);
+            const typeClass = { "Announcement": "announcement", "News": "news", "Product": "product" };
+
+            sorted.forEach(n => {
+                const card = document.createElement("div");
+                card.className = "news-card";
+                card.innerHTML = `
+                    <span class="news-badge ${typeClass[n.type] || "news"}">${n.type}</span>
+                    <h3>${n.title}</h3>
+                    <p>${n.description}</p>
+                    <div class="news-date">${n.date || "Just now"}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderAdminNews() {
+            if (!isAdmin()) return;
+            const list = document.getElementById("adminNewsList");
+            if (!list) return;
+
+            if (!newsList.length) {
+                list.innerHTML = `<div class="admin-empty">No news items yet.</div>`;
+                return;
+            }
+
+            list.innerHTML = "";
+            [...newsList].sort((a, b) => b.id - a.id).forEach(n => {
+                const item = document.createElement("div");
+                item.className = "admin-news-item";
+                item.innerHTML = `
+                    <div class="news-info">
+                        <h4>${n.title} <small style="color:var(--brand-red);">(${n.type})</small></h4>
+                        <span>${n.date || "Just now"} — ${n.description.slice(0, 60)}${n.description.length > 60 ? "…" : ""}</span>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn-delete" onclick="deleteNews(${n.id})">Delete</button>
+                    </div>
+                `;
+                list.appendChild(item);
+            });
+        }
+
+        function addNews(e) {
+            e.preventDefault();
+            if (!isAdmin()) return;
+
+            const title = document.getElementById("newsTitle").value.trim();
+            const type = document.getElementById("newsType").value;
+            const description = document.getElementById("newsDesc").value.trim();
+
+            if (title.length < 3) { alert("Please enter a valid news title."); return; }
+            if (description.length < 5) { alert("Please enter a valid description."); return; }
+
+            const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+            const now = new Date();
+            const dateStr = `${monthNames[now.getMonth()]} ${now.getFullYear()}`;
+
+            newsList.push({
+                id: Date.now(),
+                title,
+                type,
+                description,
+                date: dateStr
+            });
+
+            saveNews();
+            renderNews();
+            renderAdminNews();
+            e.target.reset();
+            alert("News added successfully!");
+        }
+
+        function deleteNews(id) {
+            if (!isAdmin()) return;
+            if (confirm("Delete this news item?")) {
+                newsList = newsList.filter(n => n.id !== id);
+                saveNews();
+                renderNews();
+                renderAdminNews();
+            }
+        }
+
         // ==================== INITIALIZE ====================
         window.onload = function () {
             updateAuthUI();
             updateCartUI();
             initSlider();
+            renderNews();
         };
     </script>
 </body>
