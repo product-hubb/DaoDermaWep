@@ -1,6 +1,7 @@
 <?php
 // ========================================================
-// Dao Derma - Single File Application (Auto DB + Fixed API)
+// Dao Derma - Single File Application (Final)
+// Reviews + Auth Pages + Location + Admin Header Button
 // ========================================================
 ob_start();
 error_reporting(E_ALL);
@@ -72,6 +73,17 @@ function ensureSchema($pdo) {
             type ENUM('Announcement','News','Product') NOT NULL DEFAULT 'News',
             description TEXT NOT NULL,
             date_label VARCHAR(50) DEFAULT NULL
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
+    ");
+
+    $pdo->exec("
+        CREATE TABLE IF NOT EXISTS reviews (
+            id INT AUTO_INCREMENT PRIMARY KEY,
+            user_id INT NOT NULL,
+            username VARCHAR(50) NOT NULL,
+            stars TINYINT NOT NULL DEFAULT 0,
+            review_text TEXT NOT NULL,
+            created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
 
@@ -421,6 +433,47 @@ if ($api !== '') {
                 $stmt->execute([$id]);
                 jsonResponse(['success' => true]);
 
+            // -------- REVIEWS --------
+            case 'reviews_list':
+                $stmt = $db->query("SELECT id, user_id, username, stars, review_text, created_at FROM reviews ORDER BY id DESC");
+                $rows = $stmt->fetchAll();
+                $total = count($rows);
+                $sum = 0;
+                foreach ($rows as &$r) {
+                    $sum += (int)$r['stars'];
+                    $r['id'] = (int)$r['id'];
+                    $r['user_id'] = (int)$r['user_id'];
+                    $r['stars'] = (int)$r['stars'];
+                }
+                unset($r);
+                $avg = $total > 0 ? round($sum / $total, 1) : 0;
+                jsonResponse(['reviews' => $rows, 'total' => $total, 'average' => $avg]);
+
+            case 'review_add':
+                if ($_SERVER['REQUEST_METHOD'] !== 'POST') jsonResponse(['error' => 'Method not allowed'], 405);
+                $uid = requireAuth();
+                $stars = isset($_POST['stars']) ? (int)$_POST['stars'] : -1;
+                $text = trim($_POST['text'] ?? '');
+                if ($stars < 0 || $stars > 5) jsonResponse(['error' => 'Please choose a rating between 0 and 5 stars'], 422);
+                if (strlen($text) < 3) jsonResponse(['error' => 'Review text too short'], 422);
+
+                $stmt = $db->prepare("SELECT username FROM users WHERE id=?");
+                $stmt->execute([$uid]);
+                $username = $stmt->fetchColumn();
+                if (!$username) jsonResponse(['error' => 'User not found'], 404);
+
+                $stmt = $db->prepare("INSERT INTO reviews (user_id, username, stars, review_text) VALUES (?,?,?,?)");
+                $stmt->execute([$uid, $username, $stars, $text]);
+                jsonResponse(['success' => true, 'id' => (int)$db->lastInsertId()]);
+
+            case 'review_delete':
+                requireAdmin();
+                if ($_SERVER['REQUEST_METHOD'] !== 'POST') jsonResponse(['error' => 'Method not allowed'], 405);
+                $id = (int)($_POST['id'] ?? 0);
+                $stmt = $db->prepare("DELETE FROM reviews WHERE id=?");
+                $stmt->execute([$id]);
+                jsonResponse(['success' => true]);
+
             default:
                 jsonResponse(['error' => 'Unknown API action'], 400);
         }
@@ -484,8 +537,7 @@ if (isset($_GET['setup'])) {
         nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--brand-red);transition:var(--transition)}
         nav a:hover{color:var(--brand-red)}
         nav a:hover::after{width:100%}
-        .admin-nav-link{display:none;color:var(--brand-red)!important;font-weight:700!important}
-        .admin-nav-link.show{display:inline-block}
+
         .header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
         .cart-btn{background:var(--brand-soft);color:var(--brand-red);border:1px solid var(--border);padding:8px 16px;border-radius:30px;font-weight:600;display:flex;align-items:center;gap:8px;transition:var(--transition)}
         .cart-btn:hover{background:var(--brand-red);color:#fff}
@@ -496,6 +548,30 @@ if (isset($_GET['setup'])) {
         .signin-btn{background:transparent;color:var(--brand-red);border:2px solid var(--brand-red);padding:7px 18px;border-radius:30px;font-weight:600;transition:var(--transition)}
         .signin-btn:hover{background:var(--brand-red);color:#fff}
         .user-pill{font-size:0.9rem;color:var(--brand-red);font-weight:600;background:var(--brand-soft);padding:6px 14px;border-radius:20px}
+
+        /* Admin button in header-actions (same style as signin-btn) */
+        .admin-header-link {
+            background: var(--brand-soft);
+            color: var(--brand-red);
+            border: 2px solid var(--brand-red);
+            padding: 7px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            display: inline-block;
+        }
+        .admin-header-link:hover {
+            background: var(--brand-red);
+            color: #fff;
+            transform: translateY(-1px);
+        }
+        .admin-header-link.active-nav {
+            background: var(--brand-red);
+            color: #fff;
+        }
 
         .hero-slider{position:relative;width:100%;height:78vh;min-height:520px;max-height:820px;overflow:hidden;background:#2b0708}
         .hero-slider .slide{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;transform:scale(1.06);transition:opacity 1.2s ease, transform 6s ease}
@@ -599,6 +675,11 @@ if (isset($_GET['setup'])) {
         .review-text{font-size:0.92rem;color:var(--text-muted);line-height:1.7;flex:1}
         .review-product{display:inline-block;align-self:flex-start;background:var(--brand-soft);color:var(--brand-red);font-size:0.76rem;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
 
+        .rating-picker{display:flex;gap:6px;font-size:1.9rem;cursor:pointer;user-select:none}
+        .rating-picker span{color:#d9d9d9;transition:transform 0.15s ease, color 0.15s ease}
+        .rating-picker span.active{color:#f5a623}
+        .rating-picker span:hover{transform:scale(1.15)}
+
         /* ==================== LOCATION ==================== */
         .location-section{max-width:1250px;margin:80px auto;padding:0 25px;scroll-margin-top:100px}
         .location-header{text-align:center;margin-bottom:36px}
@@ -620,7 +701,7 @@ if (isset($_GET['setup'])) {
             .location-header h2{font-size:1.7rem}
         }
 
-        /* ==================== AUTH PAGES (LOGIN / SIGNUP) ==================== */
+        /* ==================== AUTH PAGES ==================== */
         .auth-page-wrapper{max-width:620px;margin:60px auto 90px;padding:0 25px}
         .auth-hero{text-align:center;margin-bottom:40px}
         .auth-hero .eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-red);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:20px;margin-bottom:20px}
@@ -813,10 +894,10 @@ if (isset($_GET['setup'])) {
         <div class="header-actions">
             <span id="userPill" class="user-pill" style="display:none;"></span>
             <button id="deleteAccountBtn" class="signin-btn" onclick="deleteMyAccount()" style="display:none;">Delete Account</button>
+            <a onclick="showPage('admin')" id="navAdmin" class="admin-header-link" style="display:none;">Admin Dashboard</a>
             <button class="cart-btn" onclick="toggleCart()">Cart <span id="cartCount" class="cart-count">0</span></button>
             <button id="signinBtn" class="signin-btn" onclick="openSignupModal()">Sign Up</button>
             <button id="authBtn" class="login-btn" onclick="openLoginModal()">Login</button>
-            <a onclick="showPage('admin')" id="navAdmin" class="admin-nav-link">Admin Dashboard</a>
         </div>
     </div>
 </header>
@@ -872,10 +953,14 @@ if (isset($_GET['setup'])) {
     <section class="reviews-section" id="reviewsSection">
         <div class="reviews-header">
             <h2>Customer Reviews</h2>
-            <p>Real experiences from customers who made Dao Derma part of their daily routine.</p>
-            <div class="reviews-summary"><span class="stars">★★★★★</span><span>4.9 / 5 · Based on 18 verified reviews</span></div>
-            <div style="margin-top:22px;">
+            <p>Share your experience with Dao Derma. Rate us from 0 to 5 stars.</p>
+            <div class="reviews-summary" id="reviewsSummary" style="display:none;">
+                <span class="stars" id="reviewsSummaryStars"></span>
+                <span id="reviewsSummaryText"></span>
+            </div>
+            <div style="margin-top:22px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
                 <button class="reviews-toggle-btn" id="reviewsToggleBtn" onclick="toggleReviews()">Show Reviews</button>
+                <button class="reviews-toggle-btn" onclick="openReviewModal()">Write a Review</button>
             </div>
         </div>
         <div class="reviews-grid" id="reviewsGrid"></div>
@@ -1175,6 +1260,36 @@ if (isset($_GET['setup'])) {
     </div>
 </aside>
 
+<!-- REVIEW MODAL -->
+<div class="modal-overlay" id="reviewModal">
+    <div class="login-modal-box" style="background:#fff;padding:35px 30px;border-radius:18px;width:100%;max-width:420px;position:relative;max-height:90vh;overflow-y:auto;">
+        <button class="modal-close" onclick="closeReviewModal()">✕</button>
+        <h2 style="color:var(--brand-red);margin-bottom:10px;font-weight:700;">Write a Review</h2>
+        <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:16px;">Choose your rating, then write your review.</p>
+        <form onsubmit="submitReview(event)" novalidate>
+            <div class="form-group">
+                <label>Your Rating</label>
+                <div class="rating-picker" id="ratingPicker">
+                    <span data-value="0" title="0 stars">☆</span>
+                    <span data-value="1" title="1 star">★</span>
+                    <span data-value="2" title="2 stars">★</span>
+                    <span data-value="3" title="3 stars">★</span>
+                    <span data-value="4" title="4 stars">★</span>
+                    <span data-value="5" title="5 stars">★</span>
+                </div>
+                <div style="font-size:0.82rem;color:var(--text-muted);margin-top:6px;">Selected: <b id="ratingValue">0</b> / 5</div>
+                <div class="form-error" id="reviewStarsError">Please choose a rating.</div>
+            </div>
+            <div class="form-group">
+                <label>Your Review</label>
+                <textarea id="reviewText" placeholder="Write your experience..." style="width:100%;padding:11px 14px;border:1px solid var(--border);border-radius:8px;font-family:inherit;min-height:100px;resize:vertical;"></textarea>
+                <div class="form-error" id="reviewTextError">Review is too short.</div>
+            </div>
+            <button type="submit" class="btn-primary" style="width:100%;">Submit Review</button>
+        </form>
+    </div>
+</div>
+
 <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Top">
     <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
 </button>
@@ -1203,29 +1318,20 @@ if (isset($_GET['setup'])) {
 const API_BASE = <?php echo json_encode(($_SERVER['SCRIPT_NAME'] ?? '/index.php') . '?api='); ?>;
 const WHATSAPP_NUMBER = "963950547644";
 
-/* =========================================================
-   LOCATION SETTINGS
-   ========================================================= */
 const LOCATION_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.0280801203407!2d36.27168347627435!3d33.50064654665449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e0bcb6b5ac05%3A0xaf66b67bc8eaddff!2sCham%20City%20Centre!5e0!3m2!1sen!2snl!4v1798718355002!5m2!1sen!2snl";
 const LOCATION_OPEN_URL  = "https://maps.app.goo.gl/kFSJ8nHZ7A3U6fYk8";
 const LOCATION_ADDRESS   = "Cham City Centre, Damascus, Syria";
 const LOCATION_HOURS     = "Sat – Thu · 10:00 – 20:00";
 const LOCATION_PHONE     = "+963 950 547 644";
-/* ========================================================= */
 
 let products = [];
 let categories = [];
 let newsList = [];
+let reviewsList = [];
+let reviewsAverage = 0;
+let selectedStars = 0;
 let currentUser = null;
 let cart = JSON.parse(localStorage.getItem("daoCart")) || [];
-
-const defaultReviews = [
-    { name:"Layla Haddad", date:"March 2026", stars:5, product:"Body Butter", text:"I have very dry skin and this butter saved me." },
-    { name:"Sara Mansour", date:"February 2026", stars:5, product:"Body Lotion", text:"The scent is unreal, sweet but not overpowering." },
-    { name:"Nour Khalil", date:"February 2026", stars:5, product:"Body Oil", text:"I use this oil after every shower and it absorbs so fast." },
-    { name:"Rita Aziz", date:"January 2026", stars:4, product:"Body Wash", text:"Very gentle on my sensitive skin." },
-    { name:"Maya Sleiman", date:"January 2026", stars:5, product:"Body Butter", text:"The texture is like whipped cream." }
-];
 
 async function api(action, data = null) {
     const url = API_BASE + encodeURIComponent(action);
@@ -1271,6 +1377,15 @@ async function loadNews() {
     if (isAdmin()) renderAdminNews();
 }
 
+async function loadReviews() {
+    const r = await api('reviews_list');
+    if (r && r.error) { console.warn('loadReviews:', r.error); return; }
+    reviewsList = r.reviews || [];
+    reviewsAverage = r.average || 0;
+    renderReviewsSummary();
+    renderReviews();
+}
+
 async function loadMe() {
     const r = await api('me');
     currentUser = (r && r.user) ? r.user : null;
@@ -1293,17 +1408,22 @@ function updateAuthUI() {
         authBtn.onclick = logout;
         signinBtn.style.display = 'none';
         if (delBtn) delBtn.style.display = 'inline-block';
-        if (isAdmin()) adminNav.classList.add('show');
-        else adminNav.classList.remove('show');
+
+        if (isAdmin()) {
+            if (adminNav) adminNav.style.display = 'inline-block';
+        } else {
+            if (adminNav) adminNav.style.display = 'none';
+        }
     } else {
         pill.style.display = 'none';
         authBtn.textContent = 'Login';
         authBtn.onclick = openLoginModal;
         signinBtn.style.display = 'inline-block';
         if (delBtn) delBtn.style.display = 'none';
-        adminNav.classList.remove('show');
+        if (adminNav) adminNav.style.display = 'none';
     }
     renderProducts();
+    renderReviews();
 }
 
 function openLoginModal() { showPage('login'); }
@@ -1379,8 +1499,10 @@ function showPage(page) {
     if (el) el.classList.add('active');
     const navHome = document.getElementById('navHome');
     const navProducts = document.getElementById('navProducts');
+    const navAdmin = document.getElementById('navAdmin');
     if (navHome) navHome.style.color = page === 'home' ? 'var(--brand-red)' : '';
     if (navProducts) navProducts.style.color = page === 'products' ? 'var(--brand-red)' : '';
+    if (navAdmin) navAdmin.classList.toggle('active-nav', page === 'admin');
     window.scrollTo({ top: 0, behavior:'smooth' });
     if (page === 'products') renderProducts();
     if (page === 'admin') { renderAdminDashboard(); renderAdminNews(); renderAdminUsers(); }
@@ -1816,26 +1938,110 @@ function checkout() {
     toggleCart();
 }
 
+// ==================== REVIEWS ====================
+function renderReviewsSummary() {
+    const summary = document.getElementById('reviewsSummary');
+    const starsEl = document.getElementById('reviewsSummaryStars');
+    const textEl = document.getElementById('reviewsSummaryText');
+    if (!summary || !starsEl || !textEl) return;
+    if (!reviewsList.length) { summary.style.display = 'none'; return; }
+    summary.style.display = 'inline-flex';
+    const rounded = Math.round(reviewsAverage);
+    starsEl.textContent = '★'.repeat(rounded) + '☆'.repeat(5 - rounded);
+    textEl.textContent = `${reviewsAverage.toFixed(1)} / 5 · Based on ${reviewsList.length} review${reviewsList.length===1?'':'s'}`;
+}
+
+function renderReviews() {
+    const grid = document.getElementById('reviewsGrid');
+    if (!grid) return;
+    if (!reviewsList.length) {
+        grid.innerHTML = '<div class="news-empty">No reviews yet. Be the first to write one!</div>';
+        return;
+    }
+    grid.innerHTML = reviewsList.map(r => {
+        const initials = String(r.username||'?').split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
+        const stars = '★'.repeat(r.stars) + '☆'.repeat(5-r.stars);
+        const dateStr = r.created_at ? String(r.created_at).slice(0,10) : '';
+        const isAdm = currentUser && currentUser.role === 'admin';
+        return `<div class="review-card">
+            <div class="review-top">
+                <div class="review-avatar">${initials}</div>
+                <div>
+                    <div class="review-name">${esc(r.username)}</div>
+                    <div class="review-date">${esc(dateStr)}</div>
+                </div>
+            </div>
+            <div class="review-stars">${stars} <span style="color:var(--text-muted);font-size:0.78rem;">(${r.stars}/5)</span></div>
+            <p class="review-text">${esc(r.review_text)}</p>
+            ${isAdm ? `<div style="margin-top:6px;"><button class="btn-delete" onclick="deleteReview(${r.id})">Delete</button></div>` : ''}
+        </div>`;
+    }).join('');
+}
+
 function toggleReviews() {
     const grid = document.getElementById('reviewsGrid');
     const btn = document.getElementById('reviewsToggleBtn');
     const open = grid.classList.toggle('open');
     if (open) {
-        grid.innerHTML = defaultReviews.map(r => {
-            const initials = r.name.split(' ').map(w=>w[0]).slice(0,2).join('').toUpperCase();
-            const stars = '★'.repeat(r.stars) + '☆'.repeat(5-r.stars);
-            return `<div class="review-card">
-                <div class="review-top">
-                    <div class="review-avatar">${initials}</div>
-                    <div><div class="review-name">${r.name}</div><div class="review-date">${r.date}</div></div>
-                </div>
-                <div class="review-stars">${stars}</div>
-                <p class="review-text">"${r.text}"</p>
-                <span class="review-product">${r.product}</span>
-            </div>`;
-        }).join('');
+        renderReviews();
         btn.innerHTML = 'Hide Reviews';
     } else btn.innerHTML = 'Show Reviews';
+}
+
+function openReviewModal() {
+    if (!currentUser) {
+        alert('Please login first to write a review.');
+        showPage('login');
+        return;
+    }
+    selectedStars = 0;
+    document.getElementById('ratingValue').textContent = '0';
+    document.getElementById('reviewText').value = '';
+    document.getElementById('reviewStarsError').classList.remove('show');
+    document.getElementById('reviewTextError').classList.remove('show');
+    document.querySelectorAll('#ratingPicker span').forEach(s => s.classList.remove('active'));
+    document.getElementById('reviewModal').classList.add('active');
+}
+function closeReviewModal() { document.getElementById('reviewModal').classList.remove('active'); }
+
+document.addEventListener('click', function(e) {
+    const item = e.target.closest('#ratingPicker span[data-value]');
+    if (!item) return;
+    selectedStars = parseInt(item.dataset.value, 10);
+    document.getElementById('ratingValue').textContent = selectedStars;
+    document.querySelectorAll('#ratingPicker span').forEach(s => {
+        const v = parseInt(s.dataset.value, 10);
+        s.classList.toggle('active', v <= selectedStars && v > 0);
+    });
+});
+
+async function submitReview(e) {
+    e.preventDefault();
+    if (!currentUser) { alert('Please login first.'); showPage('login'); return; }
+    const text = document.getElementById('reviewText').value.trim();
+    let valid = true;
+    if (selectedStars < 0 || selectedStars > 5) {
+        document.getElementById('reviewStarsError').classList.add('show'); valid = false;
+    } else document.getElementById('reviewStarsError').classList.remove('show');
+    if (text.length < 3) {
+        document.getElementById('reviewTextError').classList.add('show'); valid = false;
+    } else document.getElementById('reviewTextError').classList.remove('show');
+    if (!valid) return;
+
+    const r = await api('review_add', { stars: selectedStars, text: text });
+    if (r.error) { alert(r.error); return; }
+    closeReviewModal();
+    await loadReviews();
+    const grid = document.getElementById('reviewsGrid');
+    if (grid && !grid.classList.contains('open')) toggleReviews();
+    alert('Thank you for your review!');
+}
+
+async function deleteReview(id) {
+    if (!confirm('Delete this review?')) return;
+    const r = await api('review_delete', { id });
+    if (r.error) { alert(r.error); return; }
+    await loadReviews();
 }
 
 function downloadTracker() {
@@ -1850,7 +2056,6 @@ window.addEventListener('scroll', () => {
 });
 function esc(s) { return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
-/* ==================== LOCATION INIT ==================== */
 function initLocation() {
     const iframe = document.getElementById('locationMapIframe');
     const openLink = document.getElementById('locOpenLink');
@@ -1870,6 +2075,7 @@ window.addEventListener('DOMContentLoaded', async function () {
     await loadMe();
     await loadProducts();
     await loadNews();
+    await loadReviews();
     initSlider();
     updateCartUI();
     updateAuthUI();
