@@ -16,7 +16,9 @@
             --text-main: #2b2b2b;
             --text-muted: #6e6e6e;
             --border: #eadcdc;
-            --success: #2e7d32;
+            --success: #7b1113;          /* استبدال الأخضر بلون الهوية العنابي */
+            --success-soft: #fdf5f5;     /* خلفية ناعمة بدل الأخضر الفاتح */
+            --success-text: #7b1113;
             --danger: #c62828;
             --warning: #ed6c02;
             --shadow: 0 10px 30px rgba(123, 17, 19, 0.07);
@@ -101,7 +103,7 @@
 
         .admin-nav-link {
             display: none;
-            color: var(--success) !important;
+            color: var(--brand-red) !important;
             font-weight: 700 !important;
         }
 
@@ -199,8 +201,8 @@
             inset: 0;
             background: linear-gradient(
                 to bottom,
-                rgba(43, 7, 8, 0.35),
-                rgba(43, 7, 8, 0.45)
+                rgba(43, 7, 8, 0.45),
+                rgba(43, 7, 8, 0.55)
             );
             z-index: 2;
         }
@@ -359,6 +361,155 @@
         .feature-icon { font-size: 2rem; margin-bottom: 10px; color: var(--brand-red); }
         .feature-card h3 { font-size: 1.15rem; margin-bottom: 6px; }
         .feature-card p { font-size: 0.88rem; color: var(--text-muted); }
+
+        /* ==================== NEWS SECTION (HOME) ==================== */
+        .news-section {
+            max-width: 1250px;
+            margin: 60px auto;
+            padding: 0 25px;
+            scroll-margin-top: 100px;
+        }
+
+        .news-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 28px;
+        }
+
+        .news-header h2 {
+            color: var(--brand-red);
+            font-size: 2.2rem;
+        }
+
+        .news-header p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 24px;
+        }
+
+        .news-card {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .news-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: var(--brand-red);
+        }
+
+        .news-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 16px 35px rgba(123, 17, 19, 0.12);
+        }
+
+        .news-badge {
+            display: inline-block;
+            align-self: flex-start;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.6px;
+            text-transform: uppercase;
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .news-badge.announcement { background: var(--success-soft); color: var(--success-text); }
+        .news-badge.news { background: var(--brand-soft); color: var(--brand-red); }
+        .news-badge.product { background: #fff3e0; color: var(--warning); }
+
+        .news-card h3 {
+            font-size: 1.15rem;
+            color: var(--text-main);
+            line-height: 1.35;
+        }
+
+        .news-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+            flex: 1;
+        }
+
+        .news-date {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            padding-top: 10px;
+            margin-top: auto;
+        }
+
+        .news-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 40px;
+            color: var(--text-muted);
+            background: #ffffff;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+        }
+
+        /* Admin news management */
+        .admin-news-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .admin-news-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 14px;
+            background: var(--brand-soft);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 14px 18px;
+            flex-wrap: wrap;
+        }
+
+        .admin-news-item .news-info {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .admin-news-item .news-info h4 {
+            font-size: 0.95rem;
+            margin-bottom: 4px;
+        }
+
+        .admin-news-item .news-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+
+        .admin-news-item .admin-actions {
+            display: flex;
+            gap: 6px;
+            flex-wrap: wrap;
+        }
 
         /* ==================== TRACKER SECTION ==================== */
         .tracker-section {
@@ -895,7 +1046,7 @@
             white-space: nowrap;
         }
 
-        .stock-ok { background: #e8f5e9; color: var(--success); }
+        .stock-ok { background: var(--success-soft); color: var(--success-text); }
         .stock-low { background: #fff3e0; color: var(--warning); }
         .stock-out { background: #ffebee; color: var(--danger); }
 
@@ -917,8 +1068,8 @@
         .admin-actions .btn-edit:hover { background: var(--warning); color: #fff; }
         .admin-actions .btn-delete { background: #ffebee; color: var(--danger); }
         .admin-actions .btn-delete:hover { background: var(--danger); color: #fff; }
-        .admin-actions .btn-stock { background: #e8f5e9; color: var(--success); }
-        .admin-actions .btn-stock:hover { background: var(--success); color: #fff; }
+        .admin-actions .btn-stock { background: var(--success-soft); color: var(--success-text); }
+        .admin-actions .btn-stock:hover { background: var(--brand-red); color: #fff; }
 
         .admin-empty {
             text-align: center;
@@ -976,127 +1127,189 @@
             gap: 12px;
         }
 
-        /* ==================== IMPROVED ABOUT SECTION ==================== */
+        /* ==================== ABOUT SECTION (NEW – NO SMALL CARDS) ==================== */
         .about-section-new {
+            position: relative;
             max-width: 1250px;
-            margin: 70px auto;
+            margin: 80px auto;
             padding: 0 25px;
             scroll-margin-top: 100px;
         }
 
-        .about-intro {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 20px;
-            padding: 50px 48px;
-            box-shadow: var(--shadow);
-            border-left: 6px solid var(--brand-red);
-            margin-bottom: 28px;
+        .about-hero {
+            background: linear-gradient(135deg, #7b1113 0%, #a82023 55%, #5a0c0e 100%);
+            border-radius: 26px;
+            padding: 70px 55px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(123, 17, 19, 0.30);
+        }
+
+        .about-hero::before {
+            content: '';
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 320px;
+            height: 320px;
+            background: rgba(255,255,255,0.06);
+            border-radius: 50%;
+        }
+
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            left: -60px;
+            width: 260px;
+            height: 260px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+        }
+
+        .about-hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 880px;
+            margin: 0 auto;
             text-align: center;
         }
 
-        .about-intro .eyebrow {
+        .about-hero .eyebrow {
             display: inline-block;
-            background: var(--brand-soft);
-            color: var(--brand-red);
+            background: rgba(255,255,255,0.18);
+            border: 1px solid rgba(255,255,255,0.35);
+            color: #fff;
             font-size: 0.76rem;
             font-weight: 600;
-            letter-spacing: 1.5px;
+            letter-spacing: 2px;
             text-transform: uppercase;
-            padding: 6px 16px;
+            padding: 7px 18px;
             border-radius: 20px;
-            margin-bottom: 16px;
+            margin-bottom: 22px;
         }
 
-        .about-intro h2 {
-            color: var(--brand-red);
-            font-size: 2.4rem;
-            margin-bottom: 14px;
+        .about-hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            line-height: 1.15;
+            margin-bottom: 22px;
+            color: #fff;
+            text-shadow: 0 4px 24px rgba(0,0,0,0.25);
         }
 
-        .about-intro p {
-            color: var(--text-muted);
-            font-size: 1.02rem;
+        .about-hero h2 em {
+            font-style: italic;
+            color: #ffe6e6;
+        }
+
+        .about-hero .lead {
+            font-size: 1.18rem;
             line-height: 1.85;
-            max-width: 820px;
-            margin: 0 auto 14px;
+            color: rgba(255,255,255,0.95);
+            margin-bottom: 20px;
         }
 
-        .about-intro p strong { color: var(--brand-red); }
+        .about-hero .lead strong {
+            color: #ffe6e6;
+            font-weight: 600;
+        }
 
-        .about-cards-grid {
+        .about-hero .quote {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.4rem;
+            line-height: 1.6;
+            color: #fff;
+            margin: 34px auto 0;
+            max-width: 720px;
+            padding-top: 26px;
+            border-top: 1px solid rgba(255,255,255,0.25);
+        }
+
+        .about-pillars {
+            max-width: 1250px;
+            margin: -40px auto 0;
+            padding: 0 25px;
+            position: relative;
+            z-index: 3;
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-            gap: 22px;
-            margin-bottom: 28px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
         }
 
-        .about-card {
+        .pillar {
             background: #ffffff;
             border: 1px solid var(--border);
             border-radius: var(--radius);
-            padding: 28px 26px;
-            box-shadow: var(--shadow);
+            padding: 32px 26px;
+            box-shadow: 0 16px 40px rgba(123, 17, 19, 0.10);
+            text-align: center;
             transition: var(--transition);
         }
 
-        .about-card:hover { transform: translateY(-4px); }
+        .pillar:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 22px 50px rgba(123, 17, 19, 0.16);
+        }
 
-        .about-card-icon {
-            width: 48px;
-            height: 48px;
-            border-radius: 12px;
-            background: var(--brand-soft);
+        .pillar h3 {
             color: var(--brand-red);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-            margin-bottom: 14px;
-        }
-
-        .about-card h3 {
-            color: var(--brand-red);
-            font-size: 1.15rem;
-            margin-bottom: 8px;
-        }
-
-        .about-card p {
-            color: var(--text-muted);
-            font-size: 0.9rem;
-            line-height: 1.7;
-        }
-
-        .about-stats-row {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-            gap: 20px;
-        }
-
-        .about-stat-box {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: var(--radius);
-            padding: 26px 22px;
-            text-align: center;
-            box-shadow: var(--shadow);
-            border-top: 4px solid var(--brand-red);
-        }
-
-        .about-stat-box .num {
+            font-size: 1.3rem;
+            margin-bottom: 12px;
             font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--brand-red);
-            display: block;
-            line-height: 1.1;
         }
 
-        .about-stat-box .lbl {
+        .pillar p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .pillar p strong {
+            color: var(--brand-red);
+        }
+
+        .about-signature {
+            text-align: center;
+            margin-top: 60px;
+        }
+
+        .about-signature .line {
+            width: 60px;
+            height: 3px;
+            background: var(--brand-red);
+            border-radius: 2px;
+            margin: 0 auto 18px;
+        }
+
+        .about-signature .sig-name {
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.5rem;
+            color: var(--brand-red);
+        }
+
+        .about-signature .sig-role {
             font-size: 0.82rem;
             color: var(--text-muted);
-            letter-spacing: 0.4px;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
             margin-top: 6px;
+        }
+
+        @media (max-width: 900px) {
+            .about-hero { padding: 48px 30px; }
+            .about-hero h2 { font-size: 2.4rem; }
+            .about-pillars { grid-template-columns: 1fr; }
+        }
+
+        @media (max-width: 650px) {
+            .about-hero { padding: 36px 22px; }
+            .about-hero h2 { font-size: 1.9rem; }
+            .about-hero .lead { font-size: 1rem; }
+            .about-hero .quote { font-size: 1.1rem; }
         }
 
         /* ==================== PRODUCT DETAIL MODAL ==================== */
@@ -1289,7 +1502,7 @@
             color: var(--brand-red);
         }
 
-        /* ==================== ADMIN PANEL (in admin page) ==================== */
+        /* ==================== ADMIN PANEL ==================== */
         .admin-section {
             display: block;
             max-width: 1250px;
@@ -1309,22 +1522,34 @@
             gap: 14px;
         }
 
-        .admin-form input, .admin-form select {
+        .admin-form input,
+        .admin-form select,
+        .admin-form textarea {
             padding: 11px 14px;
             border: 1px solid var(--border);
             border-radius: 8px;
             font-family: inherit;
             background: #ffffff;
+            font-size: 0.92rem;
+        }
+
+        .admin-form textarea {
+            grid-column: 1 / -1;
+            min-height: 80px;
+            resize: vertical;
         }
 
         .admin-form button {
-            background: var(--success);
+            background: var(--brand-red);
             color: #fff;
             border: none;
             border-radius: 8px;
             font-weight: 600;
             padding: 11px;
+            transition: var(--transition);
         }
+
+        .admin-form button:hover { background: var(--brand-light); }
 
         .login-modal-box {
             background: #ffffff;
@@ -1468,7 +1693,6 @@
             .tracker-section .tracker-image-box { order: -1; }
             .modal-card { grid-template-columns: 1fr; }
             .modal-img img { min-height: 220px; max-height: 250px; }
-            .about-intro { padding: 32px 24px; }
         }
 
         @media (max-width: 650px) {
@@ -1481,6 +1705,8 @@
             .scroll-top-btn svg { width: 20px; height: 20px; }
             .reviews-grid { grid-template-columns: 1fr; }
             .edit-modal-row { grid-template-columns: 1fr; }
+            .news-grid { grid-template-columns: 1fr; }
+            .news-header h2 { font-size: 1.7rem; }
         }
     </style>
 </head>
@@ -1497,8 +1723,9 @@
                 <ul>
                     <li><a onclick="showPage('home')" id="navHome">Home</a></li>
                     <li><a onclick="showPage('products')" id="navProducts">Products</a></li>
-                    <li><a onclick="showPage('admin')" id="navAdmin" class="admin-nav-link">📊 Admin Dashboard</a></li>
+                    <li><a onclick="showPage('admin')" id="navAdmin" class="admin-nav-link">Admin Dashboard</a></li>
                     <li><a href="#features" onclick="showPage('home')">Why Us</a></li>
+                    <li><a href="#news" onclick="showPage('home')">News</a></li>
                     <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
                     <li><a href="#about" onclick="showPage('home')">About</a></li>
                 </ul>
@@ -1507,7 +1734,7 @@
             <div class="header-actions">
                 <span id="userPill" class="user-pill" style="display:none;"></span>
                 <button class="cart-btn" onclick="toggleCart()">
-                    🛒 Cart <span id="cartCount" class="cart-count">0</span>
+                    Cart <span id="cartCount" class="cart-count">0</span>
                 </button>
                 <button id="signinBtn" class="signin-btn" onclick="openSignupModal()">Sign Up</button>
                 <button id="authBtn" class="login-btn" onclick="openLoginModal()">Login</button>
@@ -1563,6 +1790,17 @@
             </div>
         </section>
 
+        <!-- NEWS SECTION -->
+        <section class="news-section" id="news">
+            <div class="news-header">
+                <div>
+                    <h2>Latest News &amp; Announcements</h2>
+                    <p>Stay updated with our newest products, offers, and news.</p>
+                </div>
+            </div>
+            <div class="news-grid" id="newsGrid"></div>
+        </section>
+
         <!-- TRACKER -->
         <section class="tracker-section" id="tracker">
             <div class="tracker-text">
@@ -1574,15 +1812,15 @@
                     intentional steps toward your goals.
                 </p>
                 <p>
-                    Track your habits, skin routine, and daily wins in one beautiful visual guide —
-                    designed to keep you motivated and on track from your first glass of water to the last
-                    step of your evening routine. <span class="highlight">Small habits, healthy skin, happy you. 🤍</span>
+                    Track your habits, skin routine, and daily wins in one beautiful visual guide — designed
+                    to keep you motivated and on track from your first glass of water to the last step of your
+                    evening routine. <span class="highlight">Small habits, healthy skin, happy you.</span>
                 </p>
                 <button class="download-btn" onclick="downloadTracker()">
-                    ⬇ Download Your Free Tracker
+                    Download Your Free Tracker
                 </button>
                 <p class="tracker-note">
-                    Click to download the PDF instantly and start tracking today! 💌
+                    Click to download the PDF instantly and start tracking today!
                 </p>
             </div>
             <div class="tracker-image-box">
@@ -1602,71 +1840,69 @@
                 </div>
                 <div style="margin-top: 22px;">
                     <button class="reviews-toggle-btn" id="reviewsToggleBtn" onclick="toggleReviews()">
-                        ✨ Show Reviews
+                        Show Reviews
                     </button>
                 </div>
             </div>
             <div class="reviews-grid" id="reviewsGrid"></div>
         </section>
 
-        <!-- ABOUT (IMPROVED) -->
+        <!-- ABOUT (NEW – NO SMALL CARDS) -->
         <section class="about-section-new" id="about">
-            <div class="about-intro">
-                <span class="eyebrow">Our Story</span>
-                <h2>About Dão Derma</h2>
-                <p>
-                    <strong>Dão Derma was born from a simple belief:</strong> that true beauty begins with
-                    healthy, respected skin. What started as a personal ritual — a few carefully chosen
-                    oils and butters blended at home — slowly grew into a full philosophy of self-care
-                    that we now share with you.
-                </p>
-                <p>
-                    Our story found its soul in <strong>Paris</strong>, the city where timeless elegance
-                    and modern skincare science meet. We took that inspiration home and rebuilt it around
-                    <strong>natural, plant-based ingredients</strong> that work gently yet visibly on real skin.
-                </p>
+            <div class="about-hero">
+                <div class="about-hero-content">
+                    <span class="eyebrow">Our Story</span>
+                    <h2>Beauty that begins with <em>honest care</em></h2>
+                    <p class="lead">
+                        <strong>Dão Derma</strong> was born from a simple, quiet belief — that true beauty
+                        begins with skin that is respected, nourished, and loved. What started as a personal
+                        ritual, a few carefully chosen oils and butters blended at home, slowly grew into a
+                        full philosophy of self-care that we now share with you.
+                    </p>
+                    <p class="lead">
+                        Our story found its soul in <strong>Paris</strong>, the city where timeless
+                        elegance meets modern skincare science. We took that inspiration home and rebuilt
+                        it around <strong>natural, plant-based ingredients</strong> that work gently yet
+                        visibly on real skin.
+                    </p>
+                    <p class="quote">
+                        “Every jar is a small promise — that your skin deserves patience, kindness,
+                        and the purest ingredients nature can offer.”
+                    </p>
+                </div>
             </div>
 
-            <div class="about-cards-grid">
-                <div class="about-card">
-                    <div class="about-card-icon">🌿</div>
+            <div class="about-pillars">
+                <div class="pillar">
                     <h3>Pure Botanicals</h3>
-                    <p>We source shea butter, coconut oil, and softening vitamins from trusted suppliers, blending in small mindful batches for maximum freshness.</p>
+                    <p>
+                        We source shea butter, coconut oil, and softening vitamins from trusted suppliers,
+                        blending in <strong>small mindful batches</strong> for maximum freshness and
+                        effectiveness on every skin type.
+                    </p>
                 </div>
-                <div class="about-card">
-                    <div class="about-card-icon">🗼</div>
+                <div class="pillar">
                     <h3>Paris Inspired</h3>
-                    <p>Our philosophy draws from the Parisian approach to skincare — a quiet, sacred moment of self-respect rather than a daily chore.</p>
+                    <p>
+                        Our philosophy draws from the Parisian approach to skincare — a quiet, sacred
+                        moment of <strong>self-respect</strong> rather than a daily chore. A ritual you
+                        look forward to, not one you rush through.
+                    </p>
                 </div>
-                <div class="about-card">
-                    <div class="about-card-icon">🐰</div>
-                    <h3>Cruelty-Free</h3>
-                    <p>Never tested on animals. Every formula is dermatologist-tested and gentle enough for sensitive skin and daily rituals.</p>
-                </div>
-                <div class="about-card">
-                    <div class="about-card-icon">🤍</div>
+                <div class="pillar">
                     <h3>Honest Formulas</h3>
-                    <p>No harsh chemicals, no shortcuts. Only clean ingredients your skin can understand — simple, honest, and kind.</p>
+                    <p>
+                        No harsh chemicals, no shortcuts. Only clean ingredients your skin can understand —
+                        <strong>cruelty-free, dermatologist-tested</strong>, and gentle enough for daily
+                        rituals and sensitive skin.
+                    </p>
                 </div>
             </div>
 
-            <div class="about-stats-row">
-                <div class="about-stat-box">
-                    <span class="num">100%</span>
-                    <span class="lbl">Natural Ingredients</span>
-                </div>
-                <div class="about-stat-box">
-                    <span class="num">0</span>
-                    <span class="lbl">Harsh Chemicals</span>
-                </div>
-                <div class="about-stat-box">
-                    <span class="num">∞</span>
-                    <span class="lbl">Care in Every Jar</span>
-                </div>
-                <div class="about-stat-box">
-                    <span class="num">Paris</span>
-                    <span class="lbl">Inspired Philosophy</span>
-                </div>
+            <div class="about-signature">
+                <div class="line"></div>
+                <div class="sig-name">With love, Dão Derma</div>
+                <div class="sig-role">Natural Cosmetics · Paris Inspired</div>
             </div>
         </section>
     </div>
@@ -1682,12 +1918,7 @@
                     <p style="color:var(--text-muted);">Handpicked formulas for body oil, lotion, body butter, wash &amp; scrub.</p>
                 </div>
                 <select class="filter-select" id="categoryFilter" onchange="renderProducts()">
-                    <option value="All">All Categories</option>
-                    <option value="Body Oil">Body Oil</option>
-                    <option value="Body Lotion">Body Lotion</option>
-                    <option value="Body Butter">Body Butter</option>
-                    <option value="Body Wash">Body Wash</option>
-                    <option value="Body Scrub">Body Scrub</option>
+                    <!-- dynamically filled by JS -->
                 </select>
             </div>
 
@@ -1698,7 +1929,7 @@
     <!-- ==================== PAGE: ADMIN DASHBOARD ==================== -->
     <div class="page" id="page-admin">
         <div class="admin-page-wrapper">
-            <h2 class="admin-page-title">📊 Admin Dashboard</h2>
+            <h2 class="admin-page-title">Admin Dashboard</h2>
             <p class="admin-page-sub">Full inventory overview, sales tracking, and product management.</p>
 
             <!-- Stats -->
@@ -1709,25 +1940,42 @@
                 <h2>Add New Product</h2>
                 <form class="admin-form" onsubmit="addNewProduct(event)">
                     <input type="text" id="newName" placeholder="Product Name" required>
-                    <select id="newCategory" required>
-                        <option value="Body Oil">Body Oil</option>
-                        <option value="Body Lotion">Body Lotion</option>
-                        <option value="Body Butter">Body Butter</option>
-                        <option value="Body Wash">Body Wash</option>
-                        <option value="Body Scrub">Body Scrub</option>
+
+                    <!-- Dynamic category: select existing OR type new -->
+                    <select id="newCategorySelect" onchange="handleNewCategoryChange()">
+                        <option value="__NEW__">+ Add new category…</option>
                     </select>
+                    <input type="text" id="newCategoryText" placeholder="New category name (e.g. Body Mist)" style="display:none;">
+
                     <input type="number" id="newPrice" placeholder="Price ($)" min="0" step="0.01" required>
                     <input type="number" id="newStock" placeholder="Initial Stock" min="0" value="20" required>
                     <input type="text" id="newImage" placeholder="Image filename (e.g. Photos/New.jpeg)">
                     <input type="text" id="newDesc" placeholder="Short Description" required>
+                    <textarea id="newDetails" placeholder="Product details — one per line (e.g. 100% natural formula / Cruelty-free / 300 ML bottle)"></textarea>
                     <button type="submit">+ Add Product</button>
                 </form>
+            </section>
+
+            <!-- News Management -->
+            <section class="admin-section" id="adminNewsSection">
+                <h2>Manage News &amp; Announcements</h2>
+                <form class="admin-form" onsubmit="addNews(event)">
+                    <input type="text" id="newsTitle" placeholder="News Title" required>
+                    <select id="newsType" required>
+                        <option value="Announcement">Announcement</option>
+                        <option value="News">News</option>
+                        <option value="Product">Product</option>
+                    </select>
+                    <input type="text" id="newsDesc" placeholder="Short Description / Content" required>
+                    <button type="submit">+ Add News</button>
+                </form>
+                <div class="admin-news-list" id="adminNewsList"></div>
             </section>
 
             <!-- Inventory Table -->
             <div class="admin-table-wrap">
                 <div class="admin-table-head">
-                    <h3>📦 Inventory & Sales</h3>
+                    <h3>Inventory &amp; Sales</h3>
                     <select class="admin-sort-select" id="adminSort" onchange="renderAdminDashboard()">
                         <option value="name">Sort by: Name</option>
                         <option value="price">Sort by: Price</option>
@@ -1763,7 +2011,7 @@
     <div class="modal-overlay" id="editModal">
         <div class="edit-modal-box">
             <button class="modal-close" onclick="closeEditModal()">✕</button>
-            <h2>✏️ Edit Product</h2>
+            <h2>Edit Product</h2>
             <form onsubmit="saveProductEdit(event)">
                 <input type="hidden" id="editId">
                 <div class="form-group">
@@ -1773,13 +2021,7 @@
                 <div class="edit-modal-row">
                     <div class="form-group">
                         <label>Category</label>
-                        <select id="editCategory" required>
-                            <option value="Body Oil">Body Oil</option>
-                            <option value="Body Lotion">Body Lotion</option>
-                            <option value="Body Butter">Body Butter</option>
-                            <option value="Body Wash">Body Wash</option>
-                            <option value="Body Scrub">Body Scrub</option>
-                        </select>
+                        <select id="editCategory" required></select>
                     </div>
                     <div class="form-group">
                         <label>Price ($)</label>
@@ -1799,6 +2041,10 @@
                 <div class="form-group">
                     <label>Description</label>
                     <textarea id="editDesc" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Details (one per line)</label>
+                    <textarea id="editDetails"></textarea>
                 </div>
                 <button type="submit" class="btn-primary" style="width:100%;">Save Changes</button>
             </form>
@@ -1900,6 +2146,7 @@
                 <ul>
                     <li><a onclick="showPage('home')">Home</a></li>
                     <li><a onclick="showPage('products')">Products</a></li>
+                    <li><a href="#news" onclick="showPage('home')">News</a></li>
                     <li><a href="#tracker" onclick="showPage('home')">Free Tracker</a></li>
                     <li><a href="#about" onclick="showPage('home')">About Us</a></li>
                 </ul>
@@ -1947,7 +2194,7 @@
                 image: "Photos/Oil.jpeg",
                 stock: 40,
                 sold: 12,
-                description: "A silky, fast-absorbing body oil infused with soft berry extracts that melts into the skin without leaving a greasy residue. It deeply nourishes dry areas, seals in moisture after your shower, and leaves your skin with a natural, dewy glow that lasts all day. Ideal for daily use or as a relaxing evening ritual.",
+                description: "A silky, fast-absorbing body oil infused with soft berry extracts that melts into the skin without leaving a greasy residue. It deeply nourishes dry areas, seals in moisture after your shower, and leaves your skin with a natural, dewy glow that lasts all day.",
                 details: [
                     "100% natural plant-based oil blend",
                     "Soft Berry scent — light and calming",
@@ -1964,7 +2211,7 @@
                 image: "Photos/Lotion.jpeg",
                 stock: 25,
                 sold: 18,
-                description: "A creamy, lightweight body lotion that delivers deep hydration while brightening dull skin and gently fading dark spots with pure plant extracts. The sweet strawberry marshmallow fragrance turns every application into a small moment of joy, while the formula leaves skin soft, smooth and visibly radiant.",
+                description: "A creamy, lightweight body lotion that delivers deep hydration while brightening dull skin and gently fading dark spots with pure plant extracts.",
                 details: [
                     "Brightens dull skin and fades dark spots",
                     "Deep, long-lasting hydration",
@@ -1981,7 +2228,7 @@
                 image: "Photos/Lotion2.jpeg",
                 stock: 30,
                 sold: 9,
-                description: "Our signature Bombshell Perfume lotion wraps the skin in a warm, elegant scent while delivering rich, nourishing moisture. Formulated with softening plant butters and vitamins, it smooths rough texture and leaves a delicate fragrance trail that lingers beautifully throughout the day.",
+                description: "Our signature Bombshell Perfume lotion wraps the skin in a warm, elegant scent while delivering rich, nourishing moisture.",
                 details: [
                     "Warm Bombshell Perfume fragrance",
                     "Rich, nourishing plant-butter formula",
@@ -1998,7 +2245,7 @@
                 image: "Photos/Shower.jpeg",
                 stock: 18,
                 sold: 14,
-                description: "A gentle, foaming body wash that cleanses without stripping your skin's natural moisture barrier. The soft strawberry marshmallow scent makes your shower feel like a treat, while plant-based cleansers leave your skin refreshed, clean and comfortably hydrated.",
+                description: "A gentle, foaming body wash that cleanses without stripping your skin's natural moisture barrier.",
                 details: [
                     "Gentle foaming cleanse — no tight feeling",
                     "Strawberry Marshmallow fragrance",
@@ -2015,7 +2262,7 @@
                 image: "Photos/Butter1.jpeg",
                 stock: 22,
                 sold: 20,
-                description: "A rich, whipped body butter that melts on contact and drenches dry skin in moisture. Infused with a sweet berry fusion, it repairs rough, flaky patches and leaves skin feeling velvety, deeply nourished and softly scented — your ultimate after-shower indulgence.",
+                description: "A rich, whipped body butter that melts on contact and drenches dry skin in moisture.",
                 details: [
                     "Whipped, rich texture that melts on skin",
                     "Sweet Berry Fusion fragrance",
@@ -2032,7 +2279,7 @@
                 image: "Photos/Butter2.jpeg",
                 stock: 15,
                 sold: 22,
-                description: "A pure, no-fuss body butter made with coconut and shea butter to comfort and protect dry, sensitive skin. It absorbs beautifully, calms irritation, and creates a protective moisture seal that keeps skin soft and healthy all day long.",
+                description: "A pure, no-fuss body butter made with coconut and shea butter to comfort and protect dry, sensitive skin.",
                 details: [
                     "Pure coconut and shea butter blend",
                     "Calms and comforts dry, sensitive skin",
@@ -2049,7 +2296,7 @@
                 image: "Photos/Butter3.jpeg",
                 stock: 28,
                 sold: 7,
-                description: "An elegant whipped butter with a soft powdery musk scent that feels like a warm hug. Its rich yet breathable formula nourishes, smooths and softens the skin, leaving a refined, lingering fragrance that feels both timeless and comforting.",
+                description: "An elegant whipped butter with a soft powdery musk scent that feels like a warm hug.",
                 details: [
                     "Soft Powdery Musk fragrance",
                     "Rich, breathable whipped texture",
@@ -2066,7 +2313,7 @@
                 image: "Photos/Scrub1.jpeg",
                 stock: 12,
                 sold: 11,
-                description: "A gentle exfoliating body scrub with coconut that buffs away dry, flaky skin and leaves a smooth, glowing finish. Infused with nourishing oils, it polishes without stripping and preps skin perfectly for moisturizer.",
+                description: "A gentle exfoliating body scrub with coconut that buffs away dry, flaky skin and leaves a smooth, glowing finish.",
                 details: [
                     "Gentle coconut exfoliation",
                     "Polishes and smooths rough skin",
@@ -2083,7 +2330,7 @@
                 image: "Photos/Scrub2.jpeg",
                 stock: 6,
                 sold: 15,
-                description: "A creamy vanilla body scrub that gently exfoliates and softens skin with fine natural grains and conditioning oils. The warm vanilla scent makes every shower feel like a cozy treat.",
+                description: "A creamy vanilla body scrub that gently exfoliates and softens skin with fine natural grains and conditioning oils.",
                 details: [
                     "Warm vanilla fragrance",
                     "Fine natural exfoliating grains",
@@ -2096,24 +2343,49 @@
 
         // ==================== 2. DEFAULT REVIEWS ====================
         const defaultReviews = [
-            { name: "Layla Haddad", date: "March 2026", stars: 5, product: "Body Butter — Pure Coconut & Shea", text: "I have very dry skin and this butter saved me. It melts instantly, no greasy feeling, and my elbows are finally soft. The coconut scent is so natural and calming." },
-            { name: "Sara Mansour", date: "February 2026", stars: 5, product: "Body Lotion — Strawberry Marshmallow", text: "The scent is unreal — sweet but not overpowering. My skin looks brighter after two weeks and the dark spots on my arms are visibly lighter. Repurchasing for sure." },
-            { name: "Nour Khalil", date: "February 2026", stars: 5, product: "Body Oil", text: "I use this oil after every shower and it absorbs so fast. My skin has this healthy glow now. It also smells like soft berries, very elegant." },
-            { name: "Rita Aziz", date: "January 2026", stars: 4, product: "Body Wash — Strawberry Marshmallow", text: "Very gentle on my sensitive skin, no tight feeling after shower. I wish the bottle was bigger because my whole family loves it now!" },
-            { name: "Maya Sleiman", date: "January 2026", stars: 5, product: "Body Butter — Sweet Berry Fusion", text: "The texture is like whipped cream. It repairs my dry patches in days and the berry scent lingers softly. Perfect after-shower treat." },
-            { name: "Hala Nassar", date: "December 2025", stars: 5, product: "Body Lotion — Bombshell Perfume", text: "This is my signature scent now. People ask me what perfume I'm wearing and it's just this lotion. Moisturizes beautifully too." },
-            { name: "Dana Farah", date: "December 2025", stars: 5, product: "Body Scrub - Coconut", text: "The coconut scrub is gentle but effective. It polishes my skin without irritating it, and the oils in it leave my legs glowing. Perfect before using the body butter." },
-            { name: "Rania Cherif", date: "November 2025", stars: 4, product: "Body Butter — Soft Powdery Musk", text: "The powdery musk scent is so elegant and timeless. It feels like a warm hug. I use it at night and wake up with soft skin." },
-            { name: "Jana Obeid", date: "November 2025", stars: 5, product: "Body Scrub - Vanilla", text: "Smells like dessert in the best way. My skin is so smooth after using it. I love that it doesn't feel harsh or stripping." },
-            { name: "Tala Rahal", date: "October 2025", stars: 5, product: "Body Oil", text: "I was skeptical about oils because I have combination skin, but this one absorbs completely. No residue on clothes, just soft glowing skin." },
-            { name: "Karina Fares", date: "October 2025", stars: 5, product: "Body Butter — Pure Coconut & Shea", text: "The pure coconut and shea butter is my winter essential. It calms my eczema-prone skin and keeps it comfortable all day. No fragrance overload." },
-            { name: "Elissa Khoury", date: "September 2025", stars: 5, product: "Body Lotion — Strawberry Marshmallow", text: "Lightweight but deeply hydrating. I love using it in the morning because it sinks in fast and doesn't interfere with my perfume." },
-            { name: "Mira Daher", date: "September 2025", stars: 4, product: "Body Wash — Strawberry Marshmallow", text: "It lathers nicely and leaves my skin soft, not squeaky. I'd love a matching body mist — please make one!" },
-            { name: "Rasha Zaid", date: "August 2025", stars: 5, product: "Body Butter — Sweet Berry Fusion", text: "The texture is rich yet breathable. It fixed my rough heels and knees in about a week. The scent is a beautiful fruity treat." },
-            { name: "Salma Taha", date: "August 2025", stars: 5, product: "Body Lotion — Bombshell Perfume", text: "Beautiful fragrance that lingers subtly. I use it after my evening shower and it feels like a spa ritual. Skin feels nourished all night." },
-            { name: "Yara Mansour", date: "July 2025", stars: 5, product: "Body Scrub - Coconut", text: "I use this scrub twice a week and my skin has never been smoother. It doesn't irritate my sensitive skin at all. Lovely natural coconut scent." },
-            { name: "Dima Homsi", date: "July 2025", stars: 5, product: "Body Butter — Soft Powdery Musk", text: "Such an elegant powdery musk scent. It feels luxurious without being heavy. My skin stays soft for hours and I love the whipped texture." },
-            { name: "Lina Nasser", date: "June 2025", stars: 5, product: "Body Scrub - Vanilla", text: "A creamy scrub that actually softens while exfoliating. The vanilla scent is cozy and warm — I look forward to using it every shower." }
+            { name: "Layla Haddad", date: "March 2026", stars: 5, product: "Body Butter — Pure Coconut & Shea", text: "I have very dry skin and this butter saved me. It melts instantly, no greasy feeling, and my elbows are finally soft." },
+            { name: "Sara Mansour", date: "February 2026", stars: 5, product: "Body Lotion — Strawberry Marshmallow", text: "The scent is unreal — sweet but not overpowering. My skin looks brighter after two weeks." },
+            { name: "Nour Khalil", date: "February 2026", stars: 5, product: "Body Oil", text: "I use this oil after every shower and it absorbs so fast. My skin has this healthy glow now." },
+            { name: "Rita Aziz", date: "January 2026", stars: 4, product: "Body Wash — Strawberry Marshmallow", text: "Very gentle on my sensitive skin, no tight feeling after shower." },
+            { name: "Maya Sleiman", date: "January 2026", stars: 5, product: "Body Butter — Sweet Berry Fusion", text: "The texture is like whipped cream. It repairs my dry patches in days." },
+            { name: "Hala Nassar", date: "December 2025", stars: 5, product: "Body Lotion — Bombshell Perfume", text: "This is my signature scent now. People ask me what perfume I'm wearing and it's just this lotion." },
+            { name: "Dana Farah", date: "December 2025", stars: 5, product: "Body Scrub - Coconut", text: "The coconut scrub is gentle but effective. It polishes my skin without irritating it." },
+            { name: "Rania Cherif", date: "November 2025", stars: 4, product: "Body Butter — Soft Powdery Musk", text: "The powdery musk scent is so elegant and timeless. It feels like a warm hug." },
+            { name: "Jana Obeid", date: "November 2025", stars: 5, product: "Body Scrub - Vanilla", text: "Smells like dessert in the best way. My skin is so smooth after using it." },
+            { name: "Tala Rahal", date: "October 2025", stars: 5, product: "Body Oil", text: "I was skeptical about oils because I have combination skin, but this one absorbs completely." },
+            { name: "Karina Fares", date: "October 2025", stars: 5, product: "Body Butter — Pure Coconut & Shea", text: "The pure coconut and shea butter is my winter essential." },
+            { name: "Elissa Khoury", date: "September 2025", stars: 5, product: "Body Lotion — Strawberry Marshmallow", text: "Lightweight but deeply hydrating. I love using it in the morning." },
+            { name: "Mira Daher", date: "September 2025", stars: 4, product: "Body Wash — Strawberry Marshmallow", text: "It lathers nicely and leaves my skin soft, not squeaky." },
+            { name: "Rasha Zaid", date: "August 2025", stars: 5, product: "Body Butter — Sweet Berry Fusion", text: "The texture is rich yet breathable. It fixed my rough heels and knees in about a week." },
+            { name: "Salma Taha", date: "August 2025", stars: 5, product: "Body Lotion — Bombshell Perfume", text: "Beautiful fragrance that lingers subtly. I use it after my evening shower." },
+            { name: "Yara Mansour", date: "July 2025", stars: 5, product: "Body Scrub - Coconut", text: "I use this scrub twice a week and my skin has never been smoother." },
+            { name: "Dima Homsi", date: "July 2025", stars: 5, product: "Body Butter — Soft Powdery Musk", text: "Such an elegant powdery musk scent. It feels luxurious without being heavy." },
+            { name: "Lina Nasser", date: "June 2025", stars: 5, product: "Body Scrub - Vanilla", text: "A creamy scrub that actually softens while exfoliating." }
+        ];
+
+        // ==================== 2b. DEFAULT NEWS ====================
+        const defaultNews = [
+            {
+                id: 1,
+                title: "Welcome to Dão Derma!",
+                type: "Announcement",
+                description: "We're thrilled to launch our natural skincare line. Explore our collection and find your new favorite ritual.",
+                date: "March 2026"
+            },
+            {
+                id: 2,
+                title: "New: Body Lotion — Bombshell Perfume",
+                type: "Product",
+                description: "Our signature Bombshell Perfume lotion is now available. Warm, elegant scent with rich nourishment.",
+                date: "February 2026"
+            },
+            {
+                id: 3,
+                title: "Free Skincare Tracker Available",
+                type: "Announcement",
+                description: "Download our free Habit & Skincare Tracker PDF and start building consistency today.",
+                date: "February 2026"
+            }
         ];
 
         // ==================== STATE ====================
@@ -2121,20 +2393,25 @@
         let currentUser = localStorage.getItem("daoUser") || "";
         let cart = JSON.parse(localStorage.getItem("daoCart")) || [];
         let accounts = JSON.parse(localStorage.getItem("daoAccounts")) || [];
+        let newsList = JSON.parse(localStorage.getItem("daoNews")) || defaultNews;
+        let categories = JSON.parse(localStorage.getItem("daoCategories")) ||
+                         ["Body Oil", "Body Lotion", "Body Butter", "Body Wash", "Body Scrub"];
 
         products = products.map(p => ({
             ...p,
             stock: p.stock !== undefined ? p.stock : 20,
-            sold: p.sold !== undefined ? p.sold : 0
+            sold: p.sold !== undefined ? p.sold : 0,
+            details: p.details || [
+                "100% natural formula",
+                "Cruelty-free and dermatologist tested",
+                "Gentle enough for daily use"
+            ]
         }));
 
-        function saveProducts() {
-            localStorage.setItem("daoProducts", JSON.stringify(products));
-        }
-
-        function saveAccounts() {
-            localStorage.setItem("daoAccounts", JSON.stringify(accounts));
-        }
+        function saveProducts() { localStorage.setItem("daoProducts", JSON.stringify(products)); }
+        function saveAccounts() { localStorage.setItem("daoAccounts", JSON.stringify(accounts)); }
+        function saveNews() { localStorage.setItem("daoNews", JSON.stringify(newsList)); }
+        function saveCategories() { localStorage.setItem("daoCategories", JSON.stringify(categories)); }
 
         function isAdmin() {
             return currentUser.toLowerCase() === "admin";
@@ -2142,9 +2419,7 @@
 
         // ==================== 3. PAGE SWITCHING ====================
         function showPage(page) {
-            if (page === "admin" && !isAdmin()) {
-                page = "home";
-            }
+            if (page === "admin" && !isAdmin()) page = "home";
 
             document.getElementById("page-home").classList.toggle("active", page === "home");
             document.getElementById("page-products").classList.toggle("active", page === "products");
@@ -2152,13 +2427,15 @@
 
             document.getElementById("navHome").style.color = page === "home" ? "var(--brand-red)" : "";
             document.getElementById("navProducts").style.color = page === "products" ? "var(--brand-red)" : "";
-            document.getElementById("navAdmin").style.color = page === "admin" ? "var(--success)" : "";
+            document.getElementById("navAdmin").style.color = page === "admin" ? "var(--brand-red)" : "";
 
             if (page === "products") {
                 renderProducts();
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else if (page === "admin") {
                 renderAdminDashboard();
+                renderAdminNews();
+                populateCategorySelects();
                 window.scrollTo({ top: 0, behavior: "smooth" });
             } else {
                 if (!location.hash || location.hash === "#home") {
@@ -2175,9 +2452,9 @@
 
             if (isOpen) {
                 renderReviews();
-                btn.innerHTML = "🙈 Hide Reviews";
+                btn.innerHTML = "Hide Reviews";
             } else {
-                btn.innerHTML = "✨ Show Reviews";
+                btn.innerHTML = "Show Reviews";
             }
         }
 
@@ -2233,23 +2510,161 @@
             if (!slides.length) return;
 
             slideIndex = (index + slides.length) % slides.length;
-
             slides.forEach((s, i) => s.classList.toggle("active", i === slideIndex));
             dots.forEach((d, i) => d.classList.toggle("active", i === slideIndex));
         }
 
         function startSlider() {
             if (slideTimer) clearInterval(slideTimer);
-            slideTimer = setInterval(() => {
-                goToSlide(slideIndex + 1);
-            }, 3000);
+            slideTimer = setInterval(() => goToSlide(slideIndex + 1), 3000);
         }
 
-        // ==================== 6. RENDER PRODUCTS ====================
+        // ==================== 6. NEWS RENDERING ====================
+        function renderNews() {
+            const grid = document.getElementById("newsGrid");
+            if (!grid) return;
+            grid.innerHTML = "";
+
+            if (!newsList.length) {
+                grid.innerHTML = `<div class="news-empty">No news yet — check back soon!</div>`;
+                return;
+            }
+
+            newsList.slice().reverse().forEach(item => {
+                const typeClass = item.type.toLowerCase();
+                const card = document.createElement("div");
+                card.className = "news-card";
+                card.innerHTML = `
+                    <span class="news-badge ${typeClass}">${item.type}</span>
+                    <h3>${item.title}</h3>
+                    <p>${item.description}</p>
+                    <div class="news-date">${item.date}</div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderAdminNews() {
+            const listEl = document.getElementById("adminNewsList");
+            if (!listEl) return;
+            listEl.innerHTML = "";
+
+            if (!newsList.length) {
+                listEl.innerHTML = `<div class="admin-empty">No news yet.</div>`;
+                return;
+            }
+
+            newsList.slice().reverse().forEach(item => {
+                const row = document.createElement("div");
+                row.className = "admin-news-item";
+                row.innerHTML = `
+                    <div class="news-info">
+                        <h4>${item.title}</h4>
+                        <span>${item.type} · ${item.date}</span>
+                    </div>
+                    <div class="admin-actions">
+                        <button class="btn-delete" onclick="deleteNews(${item.id})">Delete</button>
+                    </div>
+                `;
+                listEl.appendChild(row);
+            });
+        }
+
+        function addNews(e) {
+            e.preventDefault();
+            if (!isAdmin()) return;
+            const title = document.getElementById("newsTitle").value.trim();
+            const type = document.getElementById("newsType").value;
+            const description = document.getElementById("newsDesc").value.trim();
+            if (title.length < 2 || description.length < 5) {
+                alert("Please enter a valid title and description.");
+                return;
+            }
+            const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+            const now = new Date();
+            newsList.push({
+                id: Date.now(),
+                title,
+                type,
+                description,
+                date: `${monthNames[now.getMonth()]} ${now.getFullYear()}`
+            });
+            saveNews();
+            renderNews();
+            renderAdminNews();
+            e.target.reset();
+            alert("News added successfully!");
+        }
+
+        function deleteNews(id) {
+            if (!isAdmin()) return;
+            if (!confirm("Delete this news item?")) return;
+            newsList = newsList.filter(n => n.id !== id);
+            saveNews();
+            renderNews();
+            renderAdminNews();
+        }
+
+        // ==================== 7. CATEGORY HELPERS ====================
+        function populateCategorySelects() {
+            const filter = document.getElementById("categoryFilter");
+            if (filter) {
+                const current = filter.value;
+                filter.innerHTML = `<option value="All">All Categories</option>`;
+                categories.forEach(cat => {
+                    const opt = document.createElement("option");
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    filter.appendChild(opt);
+                });
+                filter.value = categories.includes(current) ? current : "All";
+            }
+
+            const newCatSelect = document.getElementById("newCategorySelect");
+            if (newCatSelect) {
+                const current = newCatSelect.value;
+                newCatSelect.innerHTML = `<option value="__NEW__">+ Add new category…</option>`;
+                categories.forEach(cat => {
+                    const opt = document.createElement("option");
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    newCatSelect.appendChild(opt);
+                });
+                if (categories.includes(current)) newCatSelect.value = current;
+            }
+
+            const editCat = document.getElementById("editCategory");
+            if (editCat) {
+                const current = editCat.value;
+                editCat.innerHTML = "";
+                categories.forEach(cat => {
+                    const opt = document.createElement("option");
+                    opt.value = cat;
+                    opt.textContent = cat;
+                    editCat.appendChild(opt);
+                });
+                if (categories.includes(current)) editCat.value = current;
+            }
+        }
+
+        function handleNewCategoryChange() {
+            const select = document.getElementById("newCategorySelect");
+            const textInput = document.getElementById("newCategoryText");
+            if (select.value === "__NEW__") {
+                textInput.style.display = "block";
+                textInput.focus();
+            } else {
+                textInput.style.display = "none";
+                textInput.value = "";
+            }
+        }
+
+        // ==================== 8. RENDER PRODUCTS ====================
         function renderProducts() {
             const grid = document.getElementById("productGrid");
             if (!grid) return;
-            const filter = document.getElementById("categoryFilter").value;
+            const filterEl = document.getElementById("categoryFilter");
+            const filter = filterEl ? filterEl.value : "All";
             grid.innerHTML = "";
 
             const list = filter === "All" ? products : products.filter(p => p.category === filter);
@@ -2283,7 +2698,7 @@
             });
         }
 
-        // ==================== 7. PRODUCT DETAIL MODAL ====================
+        // ==================== 9. PRODUCT DETAIL MODAL ====================
         function openDetail(id) {
             const prod = products.find(p => p.id === id);
             if (!prod) return;
@@ -2317,11 +2732,13 @@
             document.getElementById("detailModal").classList.remove("active");
         }
 
-        // ==================== 8. EDIT PRODUCT ====================
+        // ==================== 10. EDIT PRODUCT ====================
         function openEditModal(id) {
             if (!isAdmin()) return;
             const prod = products.find(p => p.id === id);
             if (!prod) return;
+
+            populateCategorySelects();
 
             document.getElementById("editId").value = prod.id;
             document.getElementById("editName").value = prod.name;
@@ -2330,6 +2747,7 @@
             document.getElementById("editStock").value = prod.stock;
             document.getElementById("editImage").value = prod.image;
             document.getElementById("editDesc").value = prod.description;
+            document.getElementById("editDetails").value = (prod.details || []).join("\n");
 
             document.getElementById("editModal").classList.add("active");
         }
@@ -2352,6 +2770,8 @@
             const stock = Number(document.getElementById("editStock").value);
             const image = document.getElementById("editImage").value.trim() || prod.image;
             const description = document.getElementById("editDesc").value.trim();
+            const detailsRaw = document.getElementById("editDetails").value;
+            const details = detailsRaw.split("\n").map(s => s.trim()).filter(Boolean);
 
             if (name.length < 2) { alert("Please enter a valid product name."); return; }
             if (isNaN(price) || price <= 0) { alert("Please enter a valid price."); return; }
@@ -2364,6 +2784,7 @@
             prod.stock = stock;
             prod.image = image;
             prod.description = description;
+            prod.details = details.length ? details : prod.details;
 
             saveProducts();
             closeEditModal();
@@ -2372,7 +2793,7 @@
             alert("Product updated successfully!");
         }
 
-        // ==================== 9. ADMIN DASHBOARD ====================
+        // ==================== 11. ADMIN DASHBOARD ====================
         function renderAdminDashboard() {
             if (!isAdmin()) return;
 
@@ -2481,24 +2902,18 @@
             const amount = prompt(`How many units to add to "${prod.name}"?`, "10");
             if (amount === null) return;
             const n = Number(amount);
-            if (isNaN(n) || n <= 0) {
-                alert("Please enter a positive number.");
-                return;
-            }
+            if (isNaN(n) || n <= 0) { alert("Please enter a positive number."); return; }
             prod.stock = (prod.stock || 0) + n;
             saveProducts();
             renderAdminDashboard();
             renderProducts();
         }
 
-        // ==================== 10. CART MANAGEMENT ====================
+        // ==================== 12. CART MANAGEMENT ====================
         function addToCart(id) {
             const existing = cart.find(item => item.id === id);
-            if (existing) {
-                existing.qty++;
-            } else {
-                cart.push({ id, qty: 1 });
-            }
+            if (existing) existing.qty++;
+            else cart.push({ id, qty: 1 });
             localStorage.setItem("daoCart", JSON.stringify(cart));
             updateCartUI();
         }
@@ -2507,9 +2922,7 @@
             const item = cart.find(i => i.id === id);
             if (!item) return;
             item.qty += delta;
-            if (item.qty <= 0) {
-                cart = cart.filter(i => i.id !== id);
-            }
+            if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
             localStorage.setItem("daoCart", JSON.stringify(cart));
             updateCartUI();
         }
@@ -2522,6 +2935,10 @@
             let totalItems = 0;
             let totalPrice = 0;
             container.innerHTML = "";
+
+            if (!cart.length) {
+                container.innerHTML = `<p style="color:var(--text-muted); text-align:center; padding:20px 0;">Your cart is empty.</p>`;
+            }
 
             cart.forEach(item => {
                 const prod = products.find(p => p.id === item.id);
@@ -2554,10 +2971,7 @@
         }
 
         function checkout() {
-            if (cart.length === 0) {
-                alert("Your cart is empty!");
-                return;
-            }
+            if (cart.length === 0) { alert("Your cart is empty!"); return; }
 
             let total = 0;
             let lines = [];
@@ -2571,7 +2985,6 @@
                     `${index + 1}) ${prod.name}\n` +
                     `   Qty: ${item.qty} × $${prod.price} = $${subtotal}`
                 );
-
                 prod.sold = (prod.sold || 0) + item.qty;
                 prod.stock = Math.max(0, (prod.stock || 0) - item.qty);
             });
@@ -2598,17 +3011,37 @@
             window.open(url, "_blank");
         }
 
-        // ==================== 11. ADMIN ADD / DELETE ====================
+        // ==================== 13. ADMIN ADD PRODUCT ====================
         function addNewProduct(e) {
             e.preventDefault();
             if (!isAdmin()) return;
 
             const name = document.getElementById("newName").value.trim();
-            const category = document.getElementById("newCategory").value;
+            const catSelect = document.getElementById("newCategorySelect").value;
+            const catText = document.getElementById("newCategoryText").value.trim();
+
+            let category;
+            if (catSelect === "__NEW__") {
+                if (catText.length < 2) {
+                    alert("Please enter a category name (at least 2 characters).");
+                    return;
+                }
+                category = catText;
+                if (!categories.includes(category)) {
+                    categories.push(category);
+                    saveCategories();
+                    populateCategorySelects();
+                }
+            } else {
+                category = catSelect;
+            }
+
             const priceRaw = document.getElementById("newPrice").value;
             const stockRaw = document.getElementById("newStock").value;
-            const image = document.getElementById("newImage").value.trim() || "https://via.placeholder.com/400x300/ffffff/7b1113?text=New+Product";
+            const image = document.getElementById("newImage").value.trim() ||
+                          "https://via.placeholder.com/400x300/ffffff/7b1113?text=New+Product";
             const description = document.getElementById("newDesc").value.trim();
+            const detailsRaw = document.getElementById("newDetails").value;
 
             if (name.length < 2) { alert("Please enter a valid product name."); return; }
             const price = Number(priceRaw);
@@ -2616,6 +3049,8 @@
             const stock = Number(stockRaw);
             if (stockRaw === "" || isNaN(stock) || stock < 0) { alert("Please enter a valid stock (0 or more)."); return; }
             if (description.length < 10) { alert("Please enter a longer product description."); return; }
+
+            const detailsArr = detailsRaw.split("\n").map(s => s.trim()).filter(Boolean);
 
             products.push({
                 id: Date.now(),
@@ -2626,18 +3061,35 @@
                 sold: 0,
                 image,
                 description,
-                details: [
+                details: detailsArr.length ? detailsArr : [
                     "100% natural formula",
                     "Cruelty-free and dermatologist tested",
                     "Gentle enough for daily use"
                 ]
             });
 
+            // Auto-announcement for new product
+            const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+            const now = new Date();
+            newsList.push({
+                id: Date.now() + 1,
+                title: `New: ${name}`,
+                type: "Product",
+                description: `${name} is now available in our ${category} collection. ${description.slice(0, 100)}${description.length > 100 ? "…" : ""}`,
+                date: `${monthNames[now.getMonth()]} ${now.getFullYear()}`
+            });
+            saveNews();
+            renderNews();
+
             saveProducts();
             renderProducts();
-            if (isAdmin()) renderAdminDashboard();
+            if (isAdmin()) {
+                renderAdminDashboard();
+                renderAdminNews();
+            }
             e.target.reset();
-            alert("Product added successfully!");
+            handleNewCategoryChange();
+            alert("Product added successfully! A news announcement was also created.");
         }
 
         function deleteProduct(id) {
@@ -2650,7 +3102,7 @@
             }
         }
 
-        // ==================== 12. LOGIN / LOGOUT ====================
+        // ==================== 14. LOGIN / LOGOUT ====================
         function openLoginModal() {
             document.getElementById("loginModal").classList.add("active");
             document.getElementById("loginUserError").classList.remove("show");
@@ -2672,26 +3124,20 @@
             const pass = passInput.value.trim();
 
             let valid = true;
-
-            if (user.length < 3) {
-                userErr.classList.add("show");
-                valid = false;
-            } else {
-                userErr.classList.remove("show");
-            }
-
-            if (pass.length < 4) {
-                passErr.classList.add("show");
-                valid = false;
-            } else {
-                passErr.classList.remove("show");
-            }
-
+            if (user.length < 3) { userErr.classList.add("show"); valid = false; }
+            else userErr.classList.remove("show");
+            if (pass.length < 4) { passErr.classList.add("show"); valid = false; }
+            else passErr.classList.remove("show");
             if (!valid) return;
 
             if (user.toLowerCase() !== "admin") {
                 const acc = accounts.find(a => a.username.toLowerCase() === user.toLowerCase());
-                if (acc && acc.password !== pass) {
+                if (!acc) {
+                    userErr.textContent = "No account found with that username.";
+                    userErr.classList.add("show");
+                    return;
+                }
+                if (acc.password !== pass) {
                     passErr.textContent = "Incorrect password for this account.";
                     passErr.classList.add("show");
                     return;
@@ -2726,11 +3172,8 @@
                 authBtn.onclick = logout;
                 signinBtn.style.display = "none";
 
-                if (isAdmin()) {
-                    adminNav.classList.add("show");
-                } else {
-                    adminNav.classList.remove("show");
-                }
+                if (isAdmin()) adminNav.classList.add("show");
+                else adminNav.classList.remove("show");
             } else {
                 pill.style.display = "none";
                 authBtn.textContent = "Login";
@@ -2739,10 +3182,9 @@
                 signinBtn.onclick = openSignupModal;
                 adminNav.classList.remove("show");
             }
-            renderProducts();
         }
 
-        // ==================== 13. SIGN UP ====================
+        // ==================== 15. SIGN UP ====================
         function openSignupModal() {
             document.getElementById("signupModal").classList.add("active");
             ["signupUserError", "signupEmailError", "signupPassError", "signupConfirmError"].forEach(id => {
@@ -2768,83 +3210,67 @@
 
             let valid = true;
 
-            if (user.length < 3) {
-                userErr.textContent = "Username must be at least 3 characters.";
-                userErr.classList.add("show");
-                valid = false;
-            } else if (accounts.some(a => a.username.toLowerCase() === user.toLowerCase()) || user.toLowerCase() === "admin") {
-                userErr.textContent = "This username is already taken.";
-                userErr.classList.add("show");
-                valid = false;
-            } else {
-                userErr.classList.remove("show");
-            }
+            if (user.length < 3) { userErr.classList.add("show"); valid = false; }
+            else userErr.classList.remove("show");
 
-            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-            if (!emailRegex.test(email)) {
-                emailErr.classList.add("show");
-                valid = false;
-            } else {
-                emailErr.classList.remove("show");
-            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { emailErr.classList.add("show"); valid = false; }
+            else emailErr.classList.remove("show");
 
-            if (pass.length < 6) {
-                passErr.classList.add("show");
-                valid = false;
-            } else {
-                passErr.classList.remove("show");
-            }
+            if (pass.length < 6) { passErr.classList.add("show"); valid = false; }
+            else passErr.classList.remove("show");
 
-            if (confirm !== pass) {
-                confirmErr.classList.add("show");
-                valid = false;
-            } else {
-                confirmErr.classList.remove("show");
-            }
+            if (confirm !== pass) { confirmErr.classList.add("show"); valid = false; }
+            else confirmErr.classList.remove("show");
 
             if (!valid) return;
+
+            if (user.toLowerCase() === "admin" || accounts.some(a => a.username.toLowerCase() === user.toLowerCase())) {
+                userErr.textContent = "This username is already taken.";
+                userErr.classList.add("show");
+                return;
+            }
 
             accounts.push({ username: user, email, password: pass });
             saveAccounts();
 
             currentUser = user;
             localStorage.setItem("daoUser", currentUser);
-
             closeSignupModal();
             updateAuthUI();
-            alert(`Welcome to Dão Derma, ${user}! Your account has been created. 🤍`);
+            alert(`Welcome, ${user}! Your account has been created.`);
         }
 
-        // ==================== 14. TRACKER DOWNLOAD ====================
+        // ==================== 16. DOWNLOAD TRACKER ====================
         function downloadTracker() {
+            // Try to open a local PDF; if it doesn't exist, show a message.
             const link = document.createElement("a");
-            link.href = "tracker.pdf";
+            link.href = "Photos/tracker.pdf";
             link.download = "Dao-Derma-Skincare-Tracker.pdf";
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
         }
 
-        // ==================== 15. SCROLL TO TOP ====================
+        // ==================== 17. SCROLL TO TOP ====================
         function scrollToTop() {
             window.scrollTo({ top: 0, behavior: "smooth" });
         }
 
-        window.addEventListener("scroll", function () {
+        window.addEventListener("scroll", () => {
             const btn = document.getElementById("scrollTopBtn");
-            if (window.scrollY > 300) {
-                btn.classList.add("show");
-            } else {
-                btn.classList.remove("show");
-            }
+            if (window.scrollY > 400) btn.classList.add("show");
+            else btn.classList.remove("show");
         });
 
-        // ==================== INITIALIZE ====================
-        window.onload = function () {
-            updateAuthUI();
+        // ==================== 18. INIT ====================
+        window.addEventListener("DOMContentLoaded", () => {
+            populateCategorySelects();
+            renderProducts();
+            renderNews();
             updateCartUI();
+            updateAuthUI();
             initSlider();
-        };
+        });
     </script>
 </body>
 </html>
