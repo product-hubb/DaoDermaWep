@@ -599,6 +599,27 @@ if (isset($_GET['setup'])) {
         .review-text{font-size:0.92rem;color:var(--text-muted);line-height:1.7;flex:1}
         .review-product{display:inline-block;align-self:flex-start;background:var(--brand-soft);color:var(--brand-red);font-size:0.76rem;font-weight:600;padding:5px 12px;border-radius:20px;border:1px solid var(--border)}
 
+        /* ==================== LOCATION SECTION ==================== */
+        .location-section{max-width:1250px;margin:80px auto;padding:0 25px;scroll-margin-top:100px}
+        .location-header{text-align:center;margin-bottom:36px}
+        .location-header .eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-red);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:20px;margin-bottom:20px}
+        .location-header h2{font-size:2.4rem;font-weight:800;color:var(--brand-red);line-height:1.2;margin-bottom:16px}
+        .location-header p{font-size:1.06rem;color:var(--text-muted);max-width:680px;margin:0 auto;line-height:1.9}
+        .location-map-wrap{position:relative;border-radius:24px;overflow:hidden;box-shadow:0 20px 50px rgba(123,17,19,0.15);border:1px solid var(--border);background:#fff;padding:10px}
+        .location-map-wrap iframe{display:block;width:100%;height:480px;border:0;border-radius:16px}
+        .location-info-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:28px}
+        .location-info-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:24px;text-align:center;box-shadow:var(--shadow);border-top:4px solid var(--brand-red)}
+        .location-info-card .lbl{font-size:0.72rem;letter-spacing:0.6px;text-transform:uppercase;color:var(--text-muted);display:block;margin-bottom:8px;font-weight:600}
+        .location-info-card .val{font-weight:700;color:var(--brand-red);font-size:1rem;line-height:1.5}
+        .location-open-btn{display:inline-flex;align-items:center;gap:10px;background:var(--brand-red);color:#fff;padding:14px 32px;border-radius:30px;font-weight:600;font-size:0.98rem;transition:var(--transition);margin-top:26px;box-shadow:0 8px 20px rgba(123,17,19,0.22)}
+        .location-open-btn:hover{background:var(--brand-light);transform:translateY(-2px);box-shadow:0 12px 26px rgba(123,17,19,0.32)}
+        .location-open-wrap{text-align:center}
+
+        @media (max-width:650px){
+            .location-map-wrap iframe{height:340px}
+            .location-header h2{font-size:1.7rem}
+        }
+
         .about-section-new{max-width:1100px;margin:80px auto;padding:0 25px}
         .about-frame{background:#fff;border:1px solid var(--border);border-radius:24px;box-shadow:var(--shadow);padding:60px 55px;position:relative;overflow:hidden}
         .about-frame::before{content:'';position:absolute;top:0;left:0;width:6px;height:100%;background:linear-gradient(180deg,var(--brand-red),var(--brand-light))}
@@ -760,9 +781,9 @@ if (isset($_GET['setup'])) {
             <ul>
                 <li><a onclick="showPage('home')" id="navHome">Home</a></li>
                 <li><a onclick="showPage('products')" id="navProducts">Products</a></li>
-                <li><a onclick="showPage('admin')" id="navAdmin" class="admin-nav-link">Admin Dashboard</a></li>
                 <li><a onclick="showPage('why')">Why Us</a></li>
                 <li><a onclick="showPage('home'); setTimeout(()=>document.getElementById('news').scrollIntoView({behavior:'smooth'}),100)">News</a></li>
+                <li><a onclick="showPage('home'); setTimeout(()=>document.getElementById('location').scrollIntoView({behavior:'smooth'}),100)">Our Location</a></li>
                 <li><a onclick="showPage('home'); setTimeout(()=>document.getElementById('about').scrollIntoView({behavior:'smooth'}),100)">About</a></li>
             </ul>
         </nav>
@@ -772,6 +793,7 @@ if (isset($_GET['setup'])) {
             <button class="cart-btn" onclick="toggleCart()">Cart <span id="cartCount" class="cart-count">0</span></button>
             <button id="signinBtn" class="signin-btn" onclick="openSignupModal()">Sign Up</button>
             <button id="authBtn" class="login-btn" onclick="openLoginModal()">Login</button>
+            <a onclick="showPage('admin')" id="navAdmin" class="admin-nav-link">Admin Dashboard</a>
         </div>
     </div>
 </header>
@@ -804,7 +826,7 @@ if (isset($_GET['setup'])) {
     <section class="news-section" id="news">
         <div class="news-header">
             <div>
-                <h2>Latest News & Announcements</h2>
+                <h2>Latest News &amp; Announcements</h2>
                 <p>Stay updated with our newest products, offers, and news.</p>
             </div>
         </div>
@@ -814,8 +836,8 @@ if (isset($_GET['setup'])) {
     <section class="tracker-section" id="tracker">
         <div class="tracker-text">
             <span class="eyebrow">Free Gift · PDF Download</span>
-            <h2>Your Free Habit & Skincare Tracker</h2>
-            <p>We are gifting a <span class="highlight">free Habit & Skincare Tracker</span> to everyone who wants to build consistency.</p>
+            <h2>Your Free Habit &amp; Skincare Tracker</h2>
+            <p>We are gifting a <span class="highlight">free Habit &amp; Skincare Tracker</span> to everyone who wants to build consistency.</p>
             <p>Track your habits, skin routine, and daily wins in one beautiful visual guide. <span class="highlight">Small habits, healthy skin, happy you.</span></p>
             <button class="download-btn" onclick="downloadTracker()">Download Your Free Tracker</button>
         </div>
@@ -834,6 +856,40 @@ if (isset($_GET['setup'])) {
             </div>
         </div>
         <div class="reviews-grid" id="reviewsGrid"></div>
+    </section>
+
+    <!-- ==================== OUR LOCATION ==================== -->
+    <section class="location-section" id="location">
+        <div class="location-header">
+            <span class="eyebrow">Visit Us</span>
+            <h2>Our Location</h2>
+            <p>Come and discover Dao Derma in person. Our team will be happy to welcome you, answer your questions, and help you find the perfect skincare ritual for your skin.</p>
+        </div>
+
+        <div class="location-map-wrap">
+            <iframe id="locationMapIframe" src="about:blank" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade" title="Dao Derma Location"></iframe>
+        </div>
+
+        <div class="location-info-grid">
+            <div class="location-info-card">
+                <span class="lbl">Address</span>
+                <span class="val" id="locAddress">Cham City Centre, Damascus, Syria</span>
+            </div>
+            <div class="location-info-card">
+                <span class="lbl">Working Hours</span>
+                <span class="val" id="locHours">Sat – Thu · 10:00 – 20:00</span>
+            </div>
+            <div class="location-info-card">
+                <span class="lbl">Phone</span>
+                <span class="val" id="locPhone">+963 950 547 644</span>
+            </div>
+        </div>
+
+        <div class="location-open-wrap">
+            <a id="locOpenLink" href="#" target="_blank" rel="noopener" class="location-open-btn">
+                Open in Google Maps
+            </a>
+        </div>
     </section>
 
     <section class="about-section-new" id="about">
@@ -1055,6 +1111,7 @@ if (isset($_GET['setup'])) {
             <li><a onclick="showPage('home')">Home</a></li>
             <li><a onclick="showPage('products')">Products</a></li>
             <li><a onclick="showPage('why')">Why Us</a></li>
+            <li><a onclick="showPage('home'); setTimeout(()=>document.getElementById('location').scrollIntoView({behavior:'smooth'}),100)">Our Location</a></li>
         </ul></div>
         <div class="footer-col"><h4>Get in Touch</h4>
             <div class="social-links">
@@ -1070,6 +1127,17 @@ if (isset($_GET['setup'])) {
 <script>
 const API_BASE = <?php echo json_encode(($_SERVER['SCRIPT_NAME'] ?? '/index.php') . '?api='); ?>;
 const WHATSAPP_NUMBER = "963950547644";
+
+/* =========================================================
+   LOCATION SETTINGS — already filled with Cham City Centre
+   ========================================================= */
+const LOCATION_EMBED_URL = "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3327.0280801203407!2d36.27168347627435!3d33.50064654665449!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1518e0bcb6b5ac05%3A0xaf66b67bc8eaddff!2sCham%20City%20Centre!5e0!3m2!1sen!2snl!4v1798718355002!5m2!1sen!2snl";
+const LOCATION_OPEN_URL  = "https://maps.app.goo.gl/kFSJ8nHZ7A3U6fYk8";
+const LOCATION_ADDRESS   = "Cham City Centre, Damascus, Syria";
+const LOCATION_HOURS     = "Sat – Thu · 10:00 – 20:00";
+const LOCATION_PHONE     = "+963 950 547 644";
+/* ========================================================= */
+
 let products = [];
 let categories = [];
 let newsList = [];
@@ -1707,7 +1775,23 @@ window.addEventListener('scroll', () => {
 });
 function esc(s) { return String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 
+/* ==================== LOCATION INIT ==================== */
+function initLocation() {
+    const iframe = document.getElementById('locationMapIframe');
+    const openLink = document.getElementById('locOpenLink');
+    const addrEl = document.getElementById('locAddress');
+    const hoursEl = document.getElementById('locHours');
+    const phoneEl = document.getElementById('locPhone');
+
+    if (iframe) iframe.src = LOCATION_EMBED_URL;
+    if (openLink) openLink.href = LOCATION_OPEN_URL;
+    if (addrEl) addrEl.textContent = LOCATION_ADDRESS;
+    if (hoursEl) hoursEl.textContent = LOCATION_HOURS;
+    if (phoneEl) phoneEl.textContent = LOCATION_PHONE;
+}
+
 window.addEventListener('DOMContentLoaded', async function () {
+    initLocation();
     await loadMe();
     await loadProducts();
     await loadNews();
