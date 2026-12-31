@@ -1,7 +1,7 @@
 <?php
 // ========================================================
-// Dao Derma - Single File Application (Final)
-// Reviews + Auth Pages + Location + Admin Header Button
+// Dao Derma - Single File Application
+// Reviews + Auth Pages + Location + Admin Button + Custom Confirm Modal
 // ========================================================
 ob_start();
 error_reporting(E_ALL);
@@ -549,7 +549,6 @@ if (isset($_GET['setup'])) {
         .signin-btn:hover{background:var(--brand-red);color:#fff}
         .user-pill{font-size:0.9rem;color:var(--brand-red);font-weight:600;background:var(--brand-soft);padding:6px 14px;border-radius:20px}
 
-        /* Admin button in header-actions (same style as signin-btn) */
         .admin-header-link {
             background: var(--brand-soft);
             color: var(--brand-red);
@@ -680,7 +679,7 @@ if (isset($_GET['setup'])) {
         .rating-picker span.active{color:#f5a623}
         .rating-picker span:hover{transform:scale(1.15)}
 
-        /* ==================== LOCATION ==================== */
+        /* LOCATION */
         .location-section{max-width:1250px;margin:80px auto;padding:0 25px;scroll-margin-top:100px}
         .location-header{text-align:center;margin-bottom:36px}
         .location-header .eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-red);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:20px;margin-bottom:20px}
@@ -701,7 +700,7 @@ if (isset($_GET['setup'])) {
             .location-header h2{font-size:1.7rem}
         }
 
-        /* ==================== AUTH PAGES ==================== */
+        /* AUTH PAGES */
         .auth-page-wrapper{max-width:620px;margin:60px auto 90px;padding:0 25px}
         .auth-hero{text-align:center;margin-bottom:40px}
         .auth-hero .eyebrow{display:inline-block;background:var(--brand-soft);color:var(--brand-red);font-size:0.78rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:7px 18px;border-radius:20px;margin-bottom:20px}
@@ -723,13 +722,140 @@ if (isset($_GET['setup'])) {
         .auth-switch{text-align:center;margin-top:24px;font-size:0.9rem;color:var(--text-muted)}
         .auth-switch a{color:var(--brand-red);font-weight:700;cursor:pointer;margin-left:4px;transition:var(--transition)}
         .auth-switch a:hover{text-decoration:underline}
-        .auth-hint{text-align:center;margin-top:16px;font-size:0.8rem;color:var(--text-muted);background:var(--brand-soft);padding:10px 14px;border-radius:10px;border:1px dashed var(--border)}
-        .auth-hint b{color:var(--brand-red)}
 
         @media (max-width:650px){
             .auth-page-wrapper{margin:40px auto 70px}
             .auth-card{padding:30px 22px 26px}
             .auth-hero h1{font-size:1.9rem}
+        }
+
+        /* ==================== CUSTOM CONFIRM CARD ==================== */
+        .confirm-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 3000;
+            padding: 20px;
+            animation: fadeInOverlay 0.2s ease;
+        }
+        .confirm-overlay.active { display: flex; }
+        @keyframes fadeInOverlay { from { opacity: 0; } to { opacity: 1; } }
+
+        .confirm-card {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 34px 32px 28px;
+            box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            max-width: 440px;
+            animation: popInConfirm 0.25s ease;
+        }
+        @keyframes popInConfirm {
+            from { transform: scale(0.9); opacity: 0; }
+            to   { transform: scale(1); opacity: 1; }
+        }
+        .confirm-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--brand-red), var(--brand-light));
+        }
+        .confirm-card::after {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 160px;
+            height: 160px;
+            background: var(--brand-soft);
+            border-radius: 50%;
+            opacity: 0.55;
+            pointer-events: none;
+        }
+        .confirm-card-content {
+            position: relative;
+            z-index: 2;
+        }
+        .confirm-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background: #ffebee;
+            color: var(--danger);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.7rem;
+            margin: 0 auto 14px;
+            font-weight: 800;
+        }
+        .confirm-title {
+            color: var(--brand-red);
+            font-size: 1.35rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .confirm-message {
+            color: var(--text-muted);
+            font-size: 0.94rem;
+            line-height: 1.7;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .confirm-message b { color: var(--text-main); }
+        .confirm-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .confirm-btn {
+            border: none;
+            border-radius: 30px;
+            padding: 12px 28px;
+            font-weight: 600;
+            font-size: 0.94rem;
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 130px;
+        }
+        .confirm-btn-cancel {
+            background: var(--brand-soft);
+            color: var(--brand-red);
+            border: 2px solid var(--border);
+        }
+        .confirm-btn-cancel:hover {
+            background: #fff;
+            border-color: var(--brand-red);
+        }
+        .confirm-btn-danger {
+            background: var(--danger);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(198, 40, 40, 0.28);
+        }
+        .confirm-btn-danger:hover {
+            background: #a81f1f;
+            transform: translateY(-1px);
+            box-shadow: 0 10px 22px rgba(198, 40, 40, 0.35);
+        }
+        .confirm-btn-ok {
+            background: var(--brand-red);
+            color: #fff;
+            box-shadow: 0 8px 20px rgba(123, 17, 19, 0.25);
+        }
+        .confirm-btn-ok:hover {
+            background: var(--brand-light);
+            transform: translateY(-1px);
         }
 
         .about-section-new{max-width:1100px;margin:80px auto;padding:0 25px}
@@ -966,7 +1092,7 @@ if (isset($_GET['setup'])) {
         <div class="reviews-grid" id="reviewsGrid"></div>
     </section>
 
-    <!-- ==================== OUR LOCATION ==================== -->
+    <!-- OUR LOCATION -->
     <section class="location-section" id="location">
         <div class="location-header">
             <span class="eyebrow">Visit Us</span>
@@ -1094,7 +1220,6 @@ if (isset($_GET['setup'])) {
                     </div>
                     <button type="submit" class="btn-primary">Sign In</button>
                 </form>
-                <p class="auth-hint">Admin: <b>admin</b> / <b>admin123</b></p>
                 <p class="auth-switch">
                     Don't have an account?
                     <a onclick="showPage('signup')">Create one now</a>
@@ -1290,6 +1415,21 @@ if (isset($_GET['setup'])) {
     </div>
 </div>
 
+<!-- ==================== CUSTOM CONFIRM CARD ==================== -->
+<div class="confirm-overlay" id="confirmOverlay">
+    <div class="confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <div class="confirm-card-content">
+            <div class="confirm-icon" id="confirmIcon">⚠</div>
+            <h3 class="confirm-title" id="confirmTitle">Are you sure?</h3>
+            <p class="confirm-message" id="confirmMessage">This action cannot be undone.</p>
+            <div class="confirm-actions">
+                <button type="button" class="confirm-btn confirm-btn-cancel" id="confirmCancelBtn">Cancel</button>
+                <button type="button" class="confirm-btn confirm-btn-danger" id="confirmOkBtn">Confirm</button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <button class="scroll-top-btn" id="scrollTopBtn" onclick="scrollToTop()" aria-label="Top">
     <svg viewBox="0 0 24 24"><path d="M12 4l-8 8h5v8h6v-8h5z"/></svg>
 </button>
@@ -1332,6 +1472,55 @@ let reviewsAverage = 0;
 let selectedStars = 0;
 let currentUser = null;
 let cart = JSON.parse(localStorage.getItem("daoCart")) || [];
+
+// ==================== CUSTOM CONFIRM DIALOG ====================
+// Returns a Promise<boolean>. Usage:
+// const ok = await showConfirm({ title: '...', message: '...', confirmText: 'Delete', danger: true });
+function showConfirm(opts = {}) {
+    return new Promise(resolve => {
+        const overlay    = document.getElementById('confirmOverlay');
+        const titleEl    = document.getElementById('confirmTitle');
+        const msgEl      = document.getElementById('confirmMessage');
+        const okBtn      = document.getElementById('confirmOkBtn');
+        const cancelBtn  = document.getElementById('confirmCancelBtn');
+        const iconEl     = document.getElementById('confirmIcon');
+
+        titleEl.textContent = opts.title || 'Are you sure?';
+        msgEl.innerHTML     = opts.message || 'This action cannot be undone.';
+        okBtn.textContent   = opts.confirmText || 'Confirm';
+        cancelBtn.textContent = opts.cancelText || 'Cancel';
+
+        // Style OK button (danger vs ok)
+        okBtn.classList.remove('confirm-btn-danger', 'confirm-btn-ok');
+        okBtn.classList.add(opts.danger === false ? 'confirm-btn-ok' : 'confirm-btn-danger');
+        iconEl.textContent = opts.icon || '⚠';
+
+        // Reset
+        overlay.classList.add('active');
+
+        function cleanup() {
+            overlay.classList.remove('active');
+            okBtn.removeEventListener('click', onOk);
+            cancelBtn.removeEventListener('click', onCancel);
+            overlay.removeEventListener('click', onOverlayClick);
+            document.removeEventListener('keydown', onKeydown);
+        }
+        function onOk() { cleanup(); resolve(true); }
+        function onCancel() { cleanup(); resolve(false); }
+        function onOverlayClick(e) {
+            if (e.target === overlay) { cleanup(); resolve(false); }
+        }
+        function onKeydown(e) {
+            if (e.key === 'Escape') { cleanup(); resolve(false); }
+        }
+
+        okBtn.addEventListener('click', onOk);
+        cancelBtn.addEventListener('click', onCancel);
+        overlay.addEventListener('click', onOverlayClick);
+        document.addEventListener('keydown', onKeydown);
+    });
+}
+// ===============================================================
 
 async function api(action, data = null) {
     const url = API_BASE + encodeURIComponent(action);
@@ -1482,8 +1671,16 @@ async function logout() {
     showPage('home');
 }
 
+// ==================== DELETE ACCOUNT (custom confirm) ====================
 async function deleteMyAccount() {
-    if (!confirm('Delete your account permanently? This cannot be undone.')) return;
+    const ok = await showConfirm({
+        title: 'Delete Your Account?',
+        message: 'This will <b>permanently</b> delete your account and all your data.<br>This action cannot be undone.',
+        confirmText: 'Delete Account',
+        cancelText: 'Cancel',
+        danger: true
+    });
+    if (!ok) return;
     const r = await api('delete_account');
     if (r.error) { alert(r.error); return; }
     currentUser = null;
@@ -1585,8 +1782,19 @@ async function addNews(e) {
     e.target.reset();
     await loadNews();
 }
+
+// ==================== DELETE NEWS (custom confirm) ====================
 async function deleteNews(id) {
-    if (!confirm('Delete this news?')) return;
+    const n = newsList.find(x => x.id === id);
+    const title = n ? n.title : 'this news item';
+    const ok = await showConfirm({
+        title: 'Delete News Item?',
+        message: `You are about to permanently delete:<br><b>"${esc(title)}"</b><br><br>This action cannot be undone.`,
+        confirmText: 'Delete',
+        cancelText: 'Cancel',
+        danger: true
+    });
+    if (!ok) return;
     const r = await api('news_delete', { id });
     if (r.error) { alert(r.error); return; }
     await loadNews();
@@ -1808,8 +2016,18 @@ async function saveProductEdit(e) {
     alert('Product updated!');
 }
 
+// ==================== DELETE PRODUCT (custom confirm) ====================
 async function deleteProduct(id) {
-    if (!confirm('Delete this product?')) return;
+    const p = products.find(x => x.id === id);
+    const name = p ? p.name : 'this product';
+    const ok = await showConfirm({
+        title: 'Delete Product?',
+        message: `You are about to permanently delete:<br><b>"${esc(name)}"</b><br><br>This will remove it from the store and cannot be undone.`,
+        confirmText: 'Delete',
+        cancelText: 'Cancel',
+        danger: true
+    });
+    if (!ok) return;
     const r = await api('product_delete', { id });
     if (r.error) { alert(r.error); return; }
     await loadProducts();
@@ -1859,22 +2077,46 @@ async function renderAdminUsers() {
     }).join('')}</tbody></table>`;
 }
 
+// ==================== DELETE USER (custom confirm) ====================
 async function deleteUser(id) {
-    if (!confirm('Delete this user permanently?')) return;
+    const ok = await showConfirm({
+        title: 'Delete User Account?',
+        message: 'You are about to permanently delete this user.<br>All their data will be removed.<br><br>This action cannot be undone.',
+        confirmText: 'Delete',
+        cancelText: 'Cancel',
+        danger: true
+    });
+    if (!ok) return;
     const r = await api('user_delete', { id });
     if (r.error) { alert(r.error); return; }
     renderAdminUsers();
 }
 
+// ==================== MAKE ADMIN (custom confirm) ====================
 async function makeAdmin(id) {
-    if (!confirm('Make this user an admin?')) return;
+    const ok = await showConfirm({
+        title: 'Grant Admin Access?',
+        message: 'This user will get <b>full access</b> to the Admin Dashboard.<br>Make sure you trust them.',
+        confirmText: 'Make Admin',
+        cancelText: 'Cancel',
+        danger: false
+    });
+    if (!ok) return;
     const r = await api('user_set_role', { id, role: 'admin' });
     if (r.error) { alert(r.error); return; }
     renderAdminUsers();
 }
 
+// ==================== MAKE USER (custom confirm) ====================
 async function makeUser(id) {
-    if (!confirm('Demote this admin to user?')) return;
+    const ok = await showConfirm({
+        title: 'Remove Admin Privileges?',
+        message: 'This user will <b>no longer</b> have access to the Admin Dashboard.',
+        confirmText: 'Make User',
+        cancelText: 'Cancel',
+        danger: true
+    });
+    if (!ok) return;
     const r = await api('user_set_role', { id, role: 'user' });
     if (r.error) { alert(r.error); return; }
     renderAdminUsers();
@@ -2037,8 +2279,16 @@ async function submitReview(e) {
     alert('Thank you for your review!');
 }
 
+// ==================== DELETE REVIEW (custom confirm) ====================
 async function deleteReview(id) {
-    if (!confirm('Delete this review?')) return;
+    const ok = await showConfirm({
+        title: 'Delete Review?',
+        message: 'You are about to permanently delete this review.<br><br>This action cannot be undone.',
+        confirmText: 'Delete',
+        cancelText: 'Cancel',
+        danger: true
+    });
+    if (!ok) return;
     const r = await api('review_delete', { id });
     if (r.error) { alert(r.error); return; }
     await loadReviews();
